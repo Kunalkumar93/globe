@@ -1,8 +1,8 @@
 # WorldSphere — Implementation Status
 
-**Document Version:** 1.2  
+**Document Version:** 1.3  
 **Last Updated:** 11 October 2026  
-**Status:** Phase 1 & Phase 2 Complete & Verified — Proceeding to Phase 3
+**Status:** Phase 1, Phase 2 & Phase 3 Complete & Verified — Proceeding to Phase 4
 
 ---
 
@@ -29,6 +29,17 @@
     6. **Centralized Data Service:** `src/lib/country-data.ts` coordinates baseline and enrichment with in-flight promise deduplication and in-memory TTL caching.
   - Automated test suite `scripts/test-phase2.ts` passing 100%.
 
+- **Phase 3 (Country Workspace):** **100% COMPLETE & VERIFIED.**
+  - Dynamic route `src/app/country/[code]/page.tsx` with dynamic SEO metadata, case-insensitive code/alpha2/name resolution, and graceful not-found fallback.
+  - Country Hero (`src/components/country/CountryHero.tsx`): Flag emoji, country name, official title, ISO alpha-3/alpha-2 badges, geographical coordinates, "Globe", "Compare", "Save", and "Wikipedia" actions.
+  - Quick Statistics Grid (`src/components/country/CountryQuickStats.tsx`): 8 key metric cards (Capital, Population, Area, GDP, GDP per capita, Life Expectancy, Currencies, Languages) with units, source badges, and reporting years.
+  - Tabbed Workspace Navigation (`src/components/country/CountryWorkspaceView.tsx`):
+    - **Overview:** Encyclopedic summary with Wikimedia article thumbnail and attribution.
+    - **Economy & Indicators:** Standardized World Bank indicator cards with source years and World Bank portal links.
+    - **Media & Sights:** Photography cards from Wikimedia Commons with author, license tags, and Commons page links.
+    - **Sources & Citations:** Transparent provenance citations for all data providers and licenses.
+  - Verified in browser on live routes `/country/rus` and `/country/xyz` with zero console errors.
+
 - **Build & Quality Gates:** Type checking (`tsc --noEmit`), linting (`eslint src`), and production build (`next build`) pass with zero errors and zero warnings.
 
 ---
@@ -37,10 +48,10 @@
 
 | Phase | Description | Status | Verification & Notes |
 |---|---|---|---|
-| **Phase 1** | Foundation & Globe Proof of Concept | 🟢 Complete (100%) | Verified in browser via automated subagent: 3D globe, boundaries, search autocomplete, camera controls, and 0 console errors. |
-| **Phase 2** | Canonical Country Registry & Data Layer | 🟢 Complete (100%) | Verified via `npm run test:phase2`: offline baseline profile, async enrichment (Wikipedia + World Bank + Commons), deduplication, and missing data handling. |
-| **Phase 3** | Country Workspace (`/country/[code]`) | ⚪ Next Up (0%) | Dynamic country profile route, quick stats, overview, geography, economy, and culture tabs. |
-| **Phase 4** | Comparison Studio (`/compare`) | ⚪ Pending (0%) | Multi-country comparison and normalized metric charts. |
+| **Phase 1** | Foundation & Globe Proof of Concept | 🟢 Complete (100%) | Verified in browser: 3D globe, vector boundaries, search autocomplete, camera controls, 0 console errors. |
+| **Phase 2** | Canonical Country Registry & Data Layer | 🟢 Complete (100%) | Verified via `npm run test:phase2`: offline baseline profile, async enrichment (Wikipedia + World Bank + Commons), deduplication. |
+| **Phase 3** | Country Workspace (`/country/[code]`) | 🟢 Complete (100%) | Verified in browser on `/country/rus`: Hero, Quick Stats, Overview, Economy, Media Gallery, Sources tabs, and `/country/xyz` not-found fallback. |
+| **Phase 4** | Comparison Studio (`/compare`) | ⚪ Next Up (0%) | Multi-country comparison (2-3 countries), search selectors, metric comparison table, and normalized bar charts. |
 | **Phase 5** | Geographic & Statistical Layers | ⚪ Pending (0%) | Choropleth layers (Population, GDP) and legend overlay on globe. |
 | **Phase 6** | Discovery, Rankings & Media | ⚪ Pending (0%) | Curated discovery cards and global rankings. |
 | **Phase 7** | Quizzes & Learning Center | ⚪ Pending (0%) | Capital, flag, and geography quiz modes with instant feedback. |
@@ -52,38 +63,23 @@
 
 ## 3. Verified Codebase Artifacts
 
-- **`src/types/country.ts`**: Types defined (`CountryRecord`, `CountrySummary`, `IndicatorValue`, `WikiSummary`, `MediaAsset`, `DataLayer`, `CountryProfile`).
-- **`src/data/countries.json`**: Enriched dataset of 250 countries with ISO alpha-3 keys.
-- **`src/data/fallback-summaries.json`**: Curated fallback encyclopedic summaries.
-- **`src/lib/country-registry.ts`**: O(1) lookups by code/alpha2, fuzzy search, and region filters.
-- **`src/lib/api-clients/world-bank.ts`**: World Bank indicator client with unit/year normalization.
-- **`src/lib/api-clients/wikipedia.ts`**: Wikipedia REST API client for summaries and thumbnails.
-- **`src/lib/api-clients/wikimedia.ts`**: Wikimedia Commons client with licensing attribution.
-- **`src/lib/country-data.ts`**: Centralized country data orchestrator with caching and in-flight deduplication.
-- **`scripts/test-phase2.ts`**: Automated verification test for Phase 2 hybrid data layer.
-- **`src/components/globe/`**: 3D globe scene, canvas, controls, and tooltip.
-- **`src/components/layout/AppHeader.tsx`**: Header with search autocomplete and navigation.
-- **`src/components/home/DiscoveryStrip.tsx`**: Bottom quick-access strip.
+- **`src/app/country/[code]/page.tsx`**: Dynamic workspace route with Suspense streaming, Next.js 16 Partial Prerendering compliance, and dynamic SEO metadata.
+- **`src/components/country/CountryWorkspaceView.tsx`**: Tabbed workspace shell.
+- **`src/components/country/CountryHero.tsx`**: Identity hero banner with quick actions.
+- **`src/components/country/CountryQuickStats.tsx`**: 8-stat indicator grid with source years and units.
+- **`src/components/country/CountryOverview.tsx`**: Encyclopedic summary with thumbnail.
+- **`src/components/country/CountryEconomy.tsx`**: Macroeconomic indicators from World Bank.
+- **`src/components/country/CountryMediaGallery.tsx`**: Wikimedia Commons photo gallery with license badges.
+- **`src/components/country/CountrySources.tsx`**: Citations and open data licenses.
+- **`src/lib/country-data.ts`**: Unified hybrid data service.
+- **`src/lib/api-clients/`**: World Bank, Wikipedia, and Wikimedia API adapters.
 
 ---
 
-## 4. Current Blockers & Technical Considerations
+## 4. Next Recommended Task
 
-- None. Both local datasets and external REST endpoints operate reliably without secret credentials or authentication blocks.
-
----
-
-## 5. Next Recommended Task
-
-- **Phase 3 (Country Workspace):**
-  1. Implement dynamic route `src/app/country/[code]/page.tsx`.
-  2. Implement Country Hero (`src/components/country/CountryHero.tsx`):
-     - Flag, country name, official name, region, introduction, and "Explore on Globe" return action.
-  3. Implement Quick Statistics grid (`src/components/country/CountryQuickStats.tsx`):
-     - Population, Area, Capital, Currency, Languages, GDP, and GDP per capita with source year badges and units.
-  4. Implement Thematic Sections:
-     - Overview (`CountryOverview.tsx`): Wikipedia extract or local fallback with source link.
-     - Economy (`EconomySection.tsx`): World Bank indicators.
-     - Media Gallery (`CountryGallery.tsx`): Wikimedia Commons photos with author and license badges.
-     - Sources & References (`SourcesSection.tsx`): Citations and external links.
-  5. Handle unknown country codes with a graceful Not-Found state.
+- **Phase 4 (Comparison Studio at `/compare`):**
+  1. Implement `/compare` page with search selectors for comparing up to 3 countries.
+  2. Display side-by-side normalized indicators (Population, Area, GDP, GDP per capita, Life Expectancy).
+  3. Interactive comparative charts with explicit units and reference years.
+  4. URL query param support (e.g. `/compare?c1=USA&c2=CHN`) for direct links.
