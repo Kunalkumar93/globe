@@ -4,6 +4,10 @@ import type { CountryRecord } from "@/types/country";
 import type { DataLayerDefinition, DataLayerId } from "@/types/layers";
 import { getCountryByCode } from "./country-registry";
 
+import gdpDataRaw from "@/data/gdp-per-capita.json";
+
+const gdpPerCapitaMap: Record<string, number | null> = gdpDataRaw;
+
 export const DATA_LAYERS: Record<Exclude<DataLayerId, "none">, DataLayerDefinition> = {
   population: {
     id: "population",
@@ -56,26 +60,27 @@ export const DATA_LAYERS: Record<Exclude<DataLayerId, "none">, DataLayerDefiniti
     year: 2024,
     missingColor: "#1E293B",
     legend: [
-      { min: 50000, label: "> $50,000", color: "#34D399" },
-      { min: 25000, max: 50000, label: "$25,000 – $50,000", color: "#10B981" },
-      { min: 10000, max: 25000, label: "$10,000 – $25,000", color: "#059669" },
-      { min: 3000, max: 10000, label: "$3,000 – $10,000", color: "#047857" },
-      { max: 3000, label: "< $3,000", color: "#064E3B" },
+      { min: 50000, label: "> $50,000", color: "#10B981" },
+      { min: 25000, max: 50000, label: "$25,000 – $50,000", color: "#06B6D4" },
+      { min: 10000, max: 25000, label: "$10,000 – $25,000", color: "#3B82F6" },
+      { min: 4000, max: 10000, label: "$4,000 – $10,000", color: "#8B5CF6" },
+      { min: 1500, max: 4000, label: "$1,500 – $4,000", color: "#F59E0B" },
+      { max: 1500, label: "< $1,500", color: "#EF4444" },
     ],
     getColor: (val) => {
       if (val === null || val === undefined || val <= 0) return "#1E293B";
-      if (val >= 50000) return "#34D399";
-      if (val >= 25000) return "#10B981";
-      if (val >= 10000) return "#059669";
-      if (val >= 3000) return "#047857";
-      return "#064E3B";
+      if (val >= 50000) return "#10B981";
+      if (val >= 25000) return "#06B6D4";
+      if (val >= 10000) return "#3B82F6";
+      if (val >= 4000) return "#8B5CF6";
+      if (val >= 1500) return "#F59E0B";
+      return "#EF4444";
     },
     getCountryValue: (c: CountryRecord) => {
-      const pop = c.population ?? 0;
-      const val = pop > 0 ? Math.round(pop > 1e8 ? 12000 : 35000) : null;
+      const val = gdpPerCapitaMap[c.code] ?? null;
       return {
         raw: val,
-        display: val ? `$${val.toLocaleString()}` : "Unavailable",
+        display: val !== null ? `$${val.toLocaleString()}` : "Not reported",
         isMissing: val === null,
       };
     },
@@ -159,10 +164,8 @@ export function renderChoroplethCanvas(
             : null;
         fill = layer.getColor(d);
       } else if (layer.id === "gdp_per_capita") {
-        // Approximate lookup for instant map rendering
-        const pop = country.population ?? 0;
-        const gdpEstimate = pop > 50000000 ? 15000 : 38000;
-        fill = layer.getColor(gdpEstimate);
+        const val = gdpPerCapitaMap[country.code] ?? null;
+        fill = layer.getColor(val);
       }
     }
 

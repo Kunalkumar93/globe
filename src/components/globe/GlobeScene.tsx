@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef, useState, useEffect, useMemo } from "react";
+import React, { useRef, useState, useEffect, useMemo, Suspense } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Stars, Html } from "@react-three/drei";
+import { OrbitControls, Stars, Html, useTexture } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import {
@@ -22,6 +22,10 @@ import { DATA_LAYERS, renderChoroplethCanvas } from "@/lib/data-layers";
 
 const GLOBE_RADIUS = 2.0;
 
+// Preload high-res globe textures for immediate rendering without white flash
+useTexture.preload("/textures/earth-blue-marble.jpg");
+useTexture.preload("/textures/earth-topology.png");
+
 // Atmosphere Rim Shader
 const AtmosphereShader = {
   vertexShader: `
@@ -39,6 +43,27 @@ const AtmosphereShader = {
     }
   `,
 };
+
+function GlobeLoadingFallback() {
+  return (
+    <group>
+      <mesh>
+        <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
+        <meshStandardMaterial color="#0A162B" roughness={0.75} metalness={0.1} />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[GLOBE_RADIUS * 1.08, 64, 64]} />
+        <shaderMaterial
+          vertexShader={AtmosphereShader.vertexShader}
+          fragmentShader={AtmosphereShader.fragmentShader}
+          blending={THREE.AdditiveBlending}
+          side={THREE.BackSide}
+          transparent
+        />
+      </mesh>
+    </group>
+  );
+}
 
 interface EarthMeshProps {
   features: GeoFeature[];
@@ -61,32 +86,15 @@ function EarthMesh({
   setIsInteracting,
 }: EarthMeshProps) {
   const earthRef = useRef<THREE.Mesh>(null);
+  const materialRef = useRef<THREE.MeshStandardMaterial>(null);
 
-  // Load textures safely
-  const [textures, setTextures] = useState<{
-    map: THREE.Texture | null;
-    bumpMap: THREE.Texture | null;
-  }>({ map: null, bumpMap: null });
-
-  useEffect(() => {
-    const loader = new THREE.TextureLoader();
-    let isMounted = true;
-
-    loader.load("/textures/earth-blue-marble.jpg", (map) => {
+  // Load textures safely with Drei useTexture (suspense-enabled, guaranteed ready on mount)
+  const [earthMap, bumpMap] = useTexture(
+    ["/textures/earth-blue-marble.jpg", "/textures/earth-topology.png"],
+    ([map]) => {
       map.colorSpace = THREE.SRGBColorSpace;
-      map.needsUpdate = true;
-      if (isMounted) setTextures((prev) => ({ ...prev, map }));
-    });
-
-    loader.load("/textures/earth-topology.png", (bumpMap) => {
-      bumpMap.needsUpdate = true;
-      if (isMounted) setTextures((prev) => ({ ...prev, bumpMap }));
-    });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    }
+  );
 
   // Active data layer from store
   const activeLayerId = useExploreStore((s) => s.activeLayerId);
@@ -102,6 +110,13 @@ function EarthMesh({
     tex.needsUpdate = true;
     return tex;
   }, [activeLayerId, features]);
+
+  // Force material recompile whenever toggling between choropleth canvas and marble map
+  useEffect(() => {
+    if (materialRef.current) {
+      materialRef.current.needsUpdate = true;
+    }
+  }, [choroplethTexture, activeLayerId]);
 
   // Borders geometry
   const bordersGeo = useMemo(() => {
@@ -185,12 +200,13 @@ function EarthMesh({
       >
         <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
         <meshStandardMaterial
-          map={(choroplethTexture || textures.map) || undefined}
-          bumpMap={activeLayerId === "none" ? textures.bumpMap || undefined : undefined}
+          ref={materialRef}
+          map={choroplethTexture || earthMap}
+          bumpMap={activeLayerId === "none" ? bumpMap : undefined}
           bumpScale={activeLayerId === "none" ? 0.04 : 0}
           roughness={activeLayerId === "none" ? 0.7 : 0.85}
           metalness={activeLayerId === "none" ? 0.1 : 0.05}
-          color={choroplethTexture ? 0xffffff : textures.map ? 0xffffff : 0x0a162b}
+          color={0xffffff}
         />
       </mesh>
 
@@ -391,15 +407,17 @@ export default function GlobeScene({
           speed={0.6}
         />
 
-        {/* Earth & Boundaries */}
-        <EarthMesh
-          features={features}
-          hoveredCode={hoveredCode}
-          selectedCode={selectedCode || null}
-          onHoverCountry={onHoverCountry}
-          onSelectCountry={onSelectCountry}
-          setIsInteracting={setIsInteracting}
-        />
+        {/* Earth & Boundaries (Suspended until textures are decoded) */}
+        <Suspense fallback={<GlobeLoadingFallback />}>
+          <EarthMesh
+            features={features}
+            hoveredCode={hoveredCode}
+            selectedCode={selectedCode || null}
+            onHoverCountry={onHoverCountry}
+            onSelectCountry={onSelectCountry}
+            setIsInteracting={setIsInteracting}
+          />
+        </Suspense>
 
         {/* Camera Controls */}
         <ControlsBridge

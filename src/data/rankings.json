@@ -1,0 +1,658 @@
+[
+  {
+    "id": "population",
+    "title": "Most Populous Nations",
+    "shortTitle": "Population",
+    "icon": "👥",
+    "description": "Total resident sovereign population based on official census returns and World Bank demographic accounts.",
+    "metric": "Population",
+    "unit": "inhabitants",
+    "source": "United Nations Population Division & World Bank",
+    "year": 2024,
+    "entityType": "Sovereign Countries",
+    "items": [
+      {
+        "rank": 1,
+        "countryCode": "IND",
+        "countryName": "India",
+        "flagEmoji": "🇮🇳",
+        "region": "Asia",
+        "value": 1428627663,
+        "formattedValue": "1.429 Billion",
+        "contextNote": "17.8% of global population"
+      },
+      {
+        "rank": 2,
+        "countryCode": "CHN",
+        "countryName": "China",
+        "flagEmoji": "🇨🇳",
+        "region": "Asia",
+        "value": 1411750000,
+        "formattedValue": "1.412 Billion",
+        "contextNote": "17.6% of global population"
+      },
+      {
+        "rank": 3,
+        "countryCode": "USA",
+        "countryName": "United States",
+        "flagEmoji": "🇺🇸",
+        "region": "Americas",
+        "value": 334914895,
+        "formattedValue": "334.9 Million",
+        "contextNote": "4.2% of global population"
+      },
+      {
+        "rank": 4,
+        "countryCode": "IDN",
+        "countryName": "Indonesia",
+        "flagEmoji": "🇮🇩",
+        "region": "Asia",
+        "value": 277534122,
+        "formattedValue": "277.5 Million",
+        "contextNote": "World's largest island nation"
+      },
+      {
+        "rank": 5,
+        "countryCode": "PAK",
+        "countryName": "Pakistan",
+        "flagEmoji": "🇵🇰",
+        "region": "Asia",
+        "value": 240485658,
+        "formattedValue": "240.5 Million",
+        "contextNote": "3.0% of global population"
+      },
+      {
+        "rank": 6,
+        "countryCode": "NGA",
+        "countryName": "Nigeria",
+        "flagEmoji": "🇳🇬",
+        "region": "Africa",
+        "value": 223804632,
+        "formattedValue": "223.8 Million",
+        "contextNote": "Africa's most populous nation"
+      },
+      {
+        "rank": 7,
+        "countryCode": "BRA",
+        "countryName": "Brazil",
+        "flagEmoji": "🇧🇷",
+        "region": "Americas",
+        "value": 216422446,
+        "formattedValue": "216.4 Million",
+        "contextNote": "2.7% of global population"
+      },
+      {
+        "rank": 8,
+        "countryCode": "BGD",
+        "countryName": "Bangladesh",
+        "flagEmoji": "🇧🇩",
+        "region": "Asia",
+        "value": 172954319,
+        "formattedValue": "173.0 Million",
+        "contextNote": "2.1% of global population"
+      },
+      {
+        "rank": 9,
+        "countryCode": "RUS",
+        "countryName": "Russia",
+        "flagEmoji": "🇷🇺",
+        "region": "Europe",
+        "value": 144236933,
+        "formattedValue": "144.2 Million",
+        "contextNote": "Spans 11 time zones"
+      },
+      {
+        "rank": 10,
+        "countryCode": "MEX",
+        "countryName": "Mexico",
+        "flagEmoji": "🇲🇽",
+        "region": "Americas",
+        "value": 128455567,
+        "formattedValue": "128.5 Million",
+        "contextNote": "Largest Spanish-speaking nation"
+      },
+      {
+        "rank": 11,
+        "countryCode": "ETH",
+        "countryName": "Ethiopia",
+        "flagEmoji": "🇪🇹",
+        "region": "Africa",
+        "value": 126527060,
+        "formattedValue": "126.5 Million",
+        "contextNote": "Most populous landlocked country"
+      },
+      {
+        "rank": 12,
+        "countryCode": "JPN",
+        "countryName": "Japan",
+        "flagEmoji": "🇯🇵",
+        "region": "Asia",
+        "value": 124516650,
+        "formattedValue": "124.5 Million",
+        "contextNote": "1.5% of global population"
+      },
+      {
+        "rank": 13,
+        "countryCode": "PHL",
+        "countryName": "Philippines",
+        "flagEmoji": "🇵🇭",
+        "region": "Asia",
+        "value": 117337368,
+        "formattedValue": "117.3 Million",
+        "contextNote": "Archipelago of 7,641 islands"
+      },
+      {
+        "rank": 14,
+        "countryCode": "EGY",
+        "countryName": "Egypt",
+        "flagEmoji": "🇪🇬",
+        "region": "Africa",
+        "value": 112716598,
+        "formattedValue": "112.7 Million",
+        "contextNote": "Largest population in Arab world"
+      },
+      {
+        "rank": 15,
+        "countryCode": "COD",
+        "countryName": "DR Congo",
+        "flagEmoji": "🇨🇩",
+        "region": "Africa",
+        "value": 102262808,
+        "formattedValue": "102.3 Million",
+        "contextNote": "Most populous Francophone country"
+      }
+    ]
+  },
+  {
+    "id": "area",
+    "title": "Largest Nations by Surface Area",
+    "shortTitle": "Land Area",
+    "icon": "📐",
+    "description": "Total territorial surface area measured in square kilometers, comprising landmass and internal inland waters.",
+    "metric": "Surface Area",
+    "unit": "km²",
+    "source": "Natural Earth & United Nations Statistics Division",
+    "year": 2024,
+    "entityType": "Sovereign Countries",
+    "items": [
+      {
+        "rank": 1,
+        "countryCode": "RUS",
+        "countryName": "Russia",
+        "flagEmoji": "🇷🇺",
+        "region": "Europe",
+        "value": 17098242,
+        "formattedValue": "17,098,242 km²",
+        "contextNote": "11.5% of Earth's total land"
+      },
+      {
+        "rank": 2,
+        "countryCode": "CAN",
+        "countryName": "Canada",
+        "flagEmoji": "🇨🇦",
+        "region": "Americas",
+        "value": 9984670,
+        "formattedValue": "9,984,670 km²",
+        "contextNote": "Contains over 2 million lakes"
+      },
+      {
+        "rank": 3,
+        "countryCode": "CHN",
+        "countryName": "China",
+        "flagEmoji": "🇨🇳",
+        "region": "Asia",
+        "value": 9706961,
+        "formattedValue": "9,706,961 km²",
+        "contextNote": "Shares borders with 14 countries"
+      },
+      {
+        "rank": 4,
+        "countryCode": "USA",
+        "countryName": "United States",
+        "flagEmoji": "🇺🇸",
+        "region": "Americas",
+        "value": 9372610,
+        "formattedValue": "9,372,610 km²",
+        "contextNote": "Third or fourth largest by territory"
+      },
+      {
+        "rank": 5,
+        "countryCode": "BRA",
+        "countryName": "Brazil",
+        "flagEmoji": "🇧🇷",
+        "region": "Americas",
+        "value": 8515767,
+        "formattedValue": "8,515,767 km²",
+        "contextNote": "Occupies 47.3% of South America"
+      },
+      {
+        "rank": 6,
+        "countryCode": "AUS",
+        "countryName": "Australia",
+        "flagEmoji": "🇦🇺",
+        "region": "Oceania",
+        "value": 7692024,
+        "formattedValue": "7,692,024 km²",
+        "contextNote": "Only country occupying entire continent"
+      },
+      {
+        "rank": 7,
+        "countryCode": "IND",
+        "countryName": "India",
+        "flagEmoji": "🇮🇳",
+        "region": "Asia",
+        "value": 3287263,
+        "formattedValue": "3,287,263 km²",
+        "contextNote": "Distinct Indian subcontinent"
+      },
+      {
+        "rank": 8,
+        "countryCode": "ARG",
+        "countryName": "Argentina",
+        "flagEmoji": "🇦🇷",
+        "region": "Americas",
+        "value": 2780400,
+        "formattedValue": "2,780,400 km²",
+        "contextNote": "Second-largest in Latin America"
+      },
+      {
+        "rank": 9,
+        "countryCode": "KAZ",
+        "countryName": "Kazakhstan",
+        "flagEmoji": "🇰🇿",
+        "region": "Asia",
+        "value": 2724900,
+        "formattedValue": "2,724,900 km²",
+        "contextNote": "World's largest landlocked country"
+      },
+      {
+        "rank": 10,
+        "countryCode": "DZA",
+        "countryName": "Algeria",
+        "flagEmoji": "🇩🇿",
+        "region": "Africa",
+        "value": 2381741,
+        "formattedValue": "2,381,741 km²",
+        "contextNote": "Largest country in Africa & Arab world"
+      },
+      {
+        "rank": 11,
+        "countryCode": "COD",
+        "countryName": "DR Congo",
+        "flagEmoji": "🇨🇩",
+        "region": "Africa",
+        "value": 2344858,
+        "formattedValue": "2,344,858 km²",
+        "contextNote": "Home to the Congo Basin rainforest"
+      },
+      {
+        "rank": 12,
+        "countryCode": "SAU",
+        "countryName": "Saudi Arabia",
+        "flagEmoji": "🇸🇦",
+        "region": "Asia",
+        "value": 2149690,
+        "formattedValue": "2,149,690 km²",
+        "contextNote": "Encompasses majority of Arabian Peninsula"
+      },
+      {
+        "rank": 13,
+        "countryCode": "MEX",
+        "countryName": "Mexico",
+        "flagEmoji": "🇲🇽",
+        "region": "Americas",
+        "value": 1964375,
+        "formattedValue": "1,964,375 km²",
+        "contextNote": "Fifth largest country in the Americas"
+      },
+      {
+        "rank": 14,
+        "countryCode": "IDN",
+        "countryName": "Indonesia",
+        "flagEmoji": "🇮🇩",
+        "region": "Asia",
+        "value": 1904569,
+        "formattedValue": "1,904,569 km²",
+        "contextNote": "Spans 5,120 km from east to west"
+      },
+      {
+        "rank": 15,
+        "countryCode": "SDN",
+        "countryName": "Sudan",
+        "flagEmoji": "🇸🇩",
+        "region": "Africa",
+        "value": 1861484,
+        "formattedValue": "1,861,484 km²",
+        "contextNote": "Third largest country in Africa"
+      }
+    ]
+  },
+  {
+    "id": "gdp_per_capita",
+    "title": "Highest Nominal GDP per Capita",
+    "shortTitle": "GDP per Capita",
+    "icon": "🪙",
+    "description": "Gross domestic product divided by midyear population, measured in current United States Dollars.",
+    "metric": "GDP per Capita",
+    "unit": "USD ($)",
+    "source": "World Bank National Accounts & IMF",
+    "year": 2024,
+    "entityType": "Sovereign Nations & Territories",
+    "items": [
+      {
+        "rank": 1,
+        "countryCode": "MCO",
+        "countryName": "Monaco",
+        "flagEmoji": "🇲🇨",
+        "region": "Europe",
+        "value": 240860,
+        "formattedValue": "$240,860",
+        "contextNote": "Financial & luxury enclave"
+      },
+      {
+        "rank": 2,
+        "countryCode": "LIE",
+        "countryName": "Liechtenstein",
+        "flagEmoji": "🇱🇮",
+        "region": "Europe",
+        "value": 197500,
+        "formattedValue": "$197,500",
+        "contextNote": "High-tech manufacturing hub"
+      },
+      {
+        "rank": 3,
+        "countryCode": "LUX",
+        "countryName": "Luxembourg",
+        "flagEmoji": "🇱🇺",
+        "region": "Europe",
+        "value": 128259,
+        "formattedValue": "$128,259",
+        "contextNote": "European investment & banking hub"
+      },
+      {
+        "rank": 4,
+        "countryCode": "IRL",
+        "countryName": "Ireland",
+        "flagEmoji": "🇮🇪",
+        "region": "Europe",
+        "value": 103685,
+        "formattedValue": "$103,685",
+        "contextNote": "Global tech & life science European base"
+      },
+      {
+        "rank": 5,
+        "countryCode": "CHE",
+        "countryName": "Switzerland",
+        "flagEmoji": "🇨🇭",
+        "region": "Europe",
+        "value": 99995,
+        "formattedValue": "$99,995",
+        "contextNote": "Precision tech, pharma & finance"
+      },
+      {
+        "rank": 6,
+        "countryCode": "NOR",
+        "countryName": "Norway",
+        "flagEmoji": "🇳🇴",
+        "region": "Europe",
+        "value": 87962,
+        "formattedValue": "$87,962",
+        "contextNote": "Energy exporter & sovereign wealth fund"
+      },
+      {
+        "rank": 7,
+        "countryCode": "QAT",
+        "countryName": "Qatar",
+        "flagEmoji": "🇶🇦",
+        "region": "Asia",
+        "value": 87480,
+        "formattedValue": "$87,480",
+        "contextNote": "Leading global LNG producer"
+      },
+      {
+        "rank": 8,
+        "countryCode": "SGP",
+        "countryName": "Singapore",
+        "flagEmoji": "🇸🇬",
+        "region": "Asia",
+        "value": 84734,
+        "formattedValue": "$84,734",
+        "contextNote": "Asia-Pacific maritime & financial centre"
+      },
+      {
+        "rank": 9,
+        "countryCode": "USA",
+        "countryName": "United States",
+        "flagEmoji": "🇺🇸",
+        "region": "Americas",
+        "value": 81695,
+        "formattedValue": "$81,695",
+        "contextNote": "World's largest economy ($27T+ nominal)"
+      },
+      {
+        "rank": 10,
+        "countryCode": "ISL",
+        "countryName": "Iceland",
+        "flagEmoji": "🇮🇸",
+        "region": "Europe",
+        "value": 78811,
+        "formattedValue": "$78,811",
+        "contextNote": "Renewable geothermal & tourism economy"
+      },
+      {
+        "rank": 11,
+        "countryCode": "DNK",
+        "countryName": "Denmark",
+        "flagEmoji": "🇩🇰",
+        "region": "Europe",
+        "value": 67967,
+        "formattedValue": "$67,967",
+        "contextNote": "Green tech & pharmaceutical exporter"
+      },
+      {
+        "rank": 12,
+        "countryCode": "AUS",
+        "countryName": "Australia",
+        "flagEmoji": "🇦🇺",
+        "region": "Oceania",
+        "value": 64491,
+        "formattedValue": "$64,491",
+        "contextNote": "Critical minerals, energy & services"
+      },
+      {
+        "rank": 13,
+        "countryCode": "NLD",
+        "countryName": "Netherlands",
+        "flagEmoji": "🇳🇱",
+        "region": "Europe",
+        "value": 62537,
+        "formattedValue": "$62,537",
+        "contextNote": "Advanced semiconductor & logistics hub"
+      },
+      {
+        "rank": 14,
+        "countryCode": "AUT",
+        "countryName": "Austria",
+        "flagEmoji": "🇦🇹",
+        "region": "Europe",
+        "value": 56839,
+        "formattedValue": "$56,839",
+        "contextNote": "Industrial engineering & tourism"
+      },
+      {
+        "rank": 15,
+        "countryCode": "SWE",
+        "countryName": "Sweden",
+        "flagEmoji": "🇸🇪",
+        "region": "Europe",
+        "value": 55532,
+        "formattedValue": "$55,532",
+        "contextNote": "Clean innovation & advanced manufacturing"
+      }
+    ]
+  },
+  {
+    "id": "density",
+    "title": "Highest Population Density",
+    "shortTitle": "Population Density",
+    "icon": "📍",
+    "description": "Inhabitants per square kilometer of surface area, measuring intense geographical concentration of human settlement.",
+    "metric": "Density",
+    "unit": "people / km²",
+    "source": "United Nations Census & World Bank Demographics",
+    "year": 2024,
+    "entityType": "Sovereign Countries & Territories",
+    "items": [
+      {
+        "rank": 1,
+        "countryCode": "MCO",
+        "countryName": "Monaco",
+        "flagEmoji": "🇲🇨",
+        "region": "Europe",
+        "value": 19495,
+        "formattedValue": "19,495 / km²",
+        "contextNote": "2.08 km² total city-state"
+      },
+      {
+        "rank": 2,
+        "countryCode": "SGP",
+        "countryName": "Singapore",
+        "flagEmoji": "🇸🇬",
+        "region": "Asia",
+        "value": 8358,
+        "formattedValue": "8,358 / km²",
+        "contextNote": "Island city-state with 5.9M residents"
+      },
+      {
+        "rank": 3,
+        "countryCode": "BHR",
+        "countryName": "Bahrain",
+        "flagEmoji": "🇧🇭",
+        "region": "Asia",
+        "value": 1892,
+        "formattedValue": "1,892 / km²",
+        "contextNote": "Gulf archipelago state"
+      },
+      {
+        "rank": 4,
+        "countryCode": "MDV",
+        "countryName": "Maldives",
+        "flagEmoji": "🇲🇻",
+        "region": "Asia",
+        "value": 1737,
+        "formattedValue": "1,737 / km²",
+        "contextNote": "Indian Ocean atoll nation"
+      },
+      {
+        "rank": 5,
+        "countryCode": "MLT",
+        "countryName": "Malta",
+        "flagEmoji": "🇲🇹",
+        "region": "Europe",
+        "value": 1672,
+        "formattedValue": "1,672 / km²",
+        "contextNote": "Most densely populated EU member"
+      },
+      {
+        "rank": 6,
+        "countryCode": "BGD",
+        "countryName": "Bangladesh",
+        "flagEmoji": "🇧🇩",
+        "region": "Asia",
+        "value": 1265,
+        "formattedValue": "1,265 / km²",
+        "contextNote": "Most densely populated large nation (>50M)"
+      },
+      {
+        "rank": 7,
+        "countryCode": "BRB",
+        "countryName": "Barbados",
+        "flagEmoji": "🇧🇧",
+        "region": "Americas",
+        "value": 668,
+        "formattedValue": "668 / km²",
+        "contextNote": "Caribbean island nation"
+      },
+      {
+        "rank": 8,
+        "countryCode": "MUS",
+        "countryName": "Mauritius",
+        "flagEmoji": "🇲🇺",
+        "region": "Africa",
+        "value": 624,
+        "formattedValue": "624 / km²",
+        "contextNote": "Most densely populated in Africa"
+      },
+      {
+        "rank": 9,
+        "countryCode": "KOR",
+        "countryName": "South Korea",
+        "flagEmoji": "🇰🇷",
+        "region": "Asia",
+        "value": 518,
+        "formattedValue": "518 / km²",
+        "contextNote": "Over 50% reside in Greater Seoul area"
+      },
+      {
+        "rank": 10,
+        "countryCode": "RWA",
+        "countryName": "Rwanda",
+        "flagEmoji": "🇷🇼",
+        "region": "Africa",
+        "value": 503,
+        "formattedValue": "503 / km²",
+        "contextNote": "'Land of a Thousand Hills'"
+      },
+      {
+        "rank": 11,
+        "countryCode": "IND",
+        "countryName": "India",
+        "flagEmoji": "🇮🇳",
+        "region": "Asia",
+        "value": 435,
+        "formattedValue": "435 / km²",
+        "contextNote": "Gangetic plains reach >1,000 / km²"
+      },
+      {
+        "rank": 12,
+        "countryCode": "NLD",
+        "countryName": "Netherlands",
+        "flagEmoji": "🇳🇱",
+        "region": "Europe",
+        "value": 424,
+        "formattedValue": "424 / km²",
+        "contextNote": "Randstad polycentric conurbation"
+      },
+      {
+        "rank": 13,
+        "countryCode": "ISR",
+        "countryName": "Israel",
+        "flagEmoji": "🇮🇱",
+        "region": "Asia",
+        "value": 416,
+        "formattedValue": "416 / km²",
+        "contextNote": "Eastern Mediterranean coast"
+      },
+      {
+        "rank": 14,
+        "countryCode": "HTI",
+        "countryName": "Haiti",
+        "flagEmoji": "🇭🇹",
+        "region": "Americas",
+        "value": 414,
+        "formattedValue": "414 / km²",
+        "contextNote": "Western Hispaniola"
+      },
+      {
+        "rank": 15,
+        "countryCode": "BEL",
+        "countryName": "Belgium",
+        "flagEmoji": "🇧🇪",
+        "region": "Europe",
+        "value": 383,
+        "formattedValue": "383 / km²",
+        "contextNote": "Flemish Diamond industrial core"
+      }
+    ]
+  }
+]

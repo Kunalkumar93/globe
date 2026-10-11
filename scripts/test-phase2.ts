@@ -20,7 +20,7 @@ async function run() {
   console.log("✓ Article URL:", enriched.wiki?.articleUrl);
   console.log("✓ Indicators count:", Object.keys(enriched.indicators).length);
 
-  for (const [id, ind] of Object.entries(enriched.indicators)) {
+  for (const [, ind] of Object.entries(enriched.indicators)) {
     console.log(`  - ${ind.label}: ${ind.value ? ind.value.toLocaleString() : "Missing"} ${ind.unit} (Year: ${ind.year})`);
   }
 

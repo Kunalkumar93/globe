@@ -66,12 +66,9 @@ export default function AppHeader() {
 
   const navItems = [
     { label: "Explore", href: "/" },
-    { label: "Countries", href: "/#countries" },
+    { label: "Discover", href: "/discover" },
+    { label: "Rankings", href: "/rankings" },
     { label: "Compare", href: "/compare" },
-    { label: "Maps", href: "/#maps" },
-    { label: "Quizzes", href: "/learn" },
-    { label: "Travel", href: "/#travel" },
-    { label: "Saved", href: "/saved" },
   ];
 
   return (
