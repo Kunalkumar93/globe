@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { DiscoveryItem, DiscoveryCategory } from "@/types/discovery";
 import { useExploreStore } from "@/lib/explore-store";
+import { useSavedStore } from "@/lib/saved-store";
 
 const CATEGORY_META: Record<
   DiscoveryCategory,
@@ -45,6 +46,8 @@ const CATEGORY_META: Record<
 export default function DiscoveryCard({ item }: { item: DiscoveryItem }) {
   const router = useRouter();
   const selectCountry = useExploreStore((s) => s.selectCountry);
+  const { isSaved: checkIsSaved, toggleSaveDestination } = useSavedStore();
+  const isSaved = checkIsSaved(`destination:${item.id}`);
   const [imageError, setImageError] = useState(false);
   const meta = CATEGORY_META[item.category] || {
     label: item.category,
@@ -144,7 +147,7 @@ export default function DiscoveryCard({ item }: { item: DiscoveryItem }) {
         <div className="pt-3 border-t border-[var(--color-border)]/60 flex items-center justify-between gap-2">
           <button
             onClick={handleExploreOnGlobe}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-md)] text-xs font-semibold bg-[#55D6E8]/10 text-[#55D6E8] border border-[#55D6E8]/30 hover:bg-[#55D6E8] hover:text-[#070B14] transition-all shadow-sm cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-[var(--radius-md)] text-xs font-semibold bg-[#55D6E8]/10 text-[#55D6E8] border border-[#55D6E8]/30 hover:bg-[#55D6E8] hover:text-[#070B14] transition-all shadow-sm cursor-pointer"
           >
             <span>🌐</span>
             <span>Globe</span>
@@ -152,11 +155,23 @@ export default function DiscoveryCard({ item }: { item: DiscoveryItem }) {
 
           <Link
             href={`/country/${item.countryCode}`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-md)] text-xs font-semibold bg-[#152236] text-[#E8EEF7] border border-[var(--color-border)] hover:border-[#55D6E8]/50 hover:bg-[#1E2E48] transition-all text-center cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-[var(--radius-md)] text-xs font-semibold bg-[#152236] text-[#E8EEF7] border border-[var(--color-border)] hover:border-[#55D6E8]/50 hover:bg-[#1E2E48] transition-all text-center cursor-pointer"
           >
             <span>Dossier</span>
             <span>→</span>
           </Link>
+
+          <button
+            onClick={() => toggleSaveDestination(item)}
+            title={isSaved ? "Remove from bookmarks" : "Save destination"}
+            className={`px-2.5 py-1.5 rounded-[var(--radius-md)] text-xs font-semibold border transition-all cursor-pointer ${
+              isSaved
+                ? "bg-[#FBBF24]/20 border-[#FBBF24] text-[#FBBF24]"
+                : "bg-[#152236] border-[var(--color-border)] text-[#94A3B8] hover:text-[#E8EEF7]"
+            }`}
+          >
+            {isSaved ? "★" : "☆"}
+          </button>
         </div>
       </div>
     </article>

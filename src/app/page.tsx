@@ -5,6 +5,7 @@ import AppHeader from "@/components/layout/AppHeader";
 import GlobeCanvas from "@/components/globe/GlobeCanvas";
 import HomeHeroOverlay from "@/components/home/HomeHeroOverlay";
 import PlaceInformationPanel from "@/components/panel/PlaceInformationPanel";
+import VirtualTourPlayerModal from "@/components/saved/VirtualTourPlayerModal";
 import { useExploreStore } from "@/lib/explore-store";
 
 export default function HomePage() {
@@ -57,6 +58,9 @@ export default function HomePage() {
             ) : null}
           </aside>
         )}
+
+        {/* 3D Virtual Tour Flight Player HUD */}
+        <VirtualTourPlayerModal />
       </main>
     </div>
   );

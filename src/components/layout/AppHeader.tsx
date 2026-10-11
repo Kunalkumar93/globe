@@ -70,6 +70,7 @@ export default function AppHeader() {
     { label: "Rankings", href: "/rankings" },
     { label: "Compare", href: "/compare" },
     { label: "Quizzes", href: "/quiz" },
+    { label: "Saved & Tours", href: "/saved" },
   ];
 
   return (

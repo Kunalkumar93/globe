@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import type { CountryRecord } from "@/types/country";
+
+import { useSavedStore } from "@/lib/saved-store";
 
 interface CountryHeroProps {
   country: CountryRecord;
@@ -10,31 +12,11 @@ interface CountryHeroProps {
 }
 
 export default function CountryHero({ country, wikiUrl }: CountryHeroProps) {
-  const [isSaved, setIsSaved] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      const saved = localStorage.getItem("worldsphere_saved_countries");
-      return saved ? (JSON.parse(saved) as string[]).includes(country.code) : false;
-    } catch {
-      return false;
-    }
-  });
+  const { isSaved: checkIsSaved, toggleSaveCountry } = useSavedStore();
+  const isSaved = checkIsSaved(`country:${country.code}`);
 
   const handleToggleSave = () => {
-    try {
-      const raw = localStorage.getItem("worldsphere_saved_countries");
-      let list: string[] = raw ? JSON.parse(raw) : [];
-      if (list.includes(country.code)) {
-        list = list.filter((c) => c !== country.code);
-        setIsSaved(false);
-      } else {
-        list.push(country.code);
-        setIsSaved(true);
-      }
-      localStorage.setItem("worldsphere_saved_countries", JSON.stringify(list));
-    } catch {
-      // ignore
-    }
+    toggleSaveCountry(country);
   };
 
   const articleUrl =

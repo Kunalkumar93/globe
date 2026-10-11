@@ -1,43 +1,42 @@
 # WorldSphere — Implementation Status
 
-**Document Version:** 1.8  
+**Document Version:** 1.9  
 **Last Updated:** 11 October 2026  
-**Status:** Phase 1 through Phase 7 Complete & Verified — Proceeding to Phase 8
+**Status:** Phase 1 through Phase 8 Complete & Verified — Proceeding to Phase 9
 
 ---
 
 ## 1. Executive Summary
 
-- **Phase 7 (Quizzes & Learning Center):** **100% COMPLETE & VERIFIED.**
-  - **Screen G — Learning Center & Interactive Quizzes ([`/quiz`](file:///C:/Users/kunal/3d/src/app/quiz/page.tsx)):**
-    - Built comprehensive quiz experience with 3 core states: **Lobby**, **Active Question Card**, and **Session Performance Summary**.
-    - **Verified Question Bank ([`src/data/quiz-questions.json`](file:///C:/Users/kunal/3d/src/data/quiz-questions.json)):** Over 30 verified factual questions covering 4 distinct categories:
-      1. **Sovereign Capitals (`capital`):** Planned and federal capitals (Canberra, Ottawa, Brasília, Bern, Ankara, Naypyidaw, Astana, etc.).
-      2. **National Flags (`flag`):** Symbolic emblems, crests, non-quadrilateral flags (Nepal), and square banners (Switzerland).
-      3. **Physical Geography (`geography`):** Largest landmasses, longest coastlines, doubly landlocked states, populous islands, enclaves.
-      4. **Monuments & Wonders (`landmark`):** Petra, Machu Picchu, Angkor Wat, Colosseum, Cappadocia, Victoria Falls.
-    - **Safe Choice Shuffling ([`src/lib/quiz-service.ts`](file:///C:/Users/kunal/3d/src/lib/quiz-service.ts)):** Fisher-Yates choice randomization algorithm that safely tracks and preserves the correct answer index mapping.
-    - **Immediate Verification & Feedback ([`src/components/quiz/QuizQuestionCard.tsx`](file:///C:/Users/kunal/3d/src/components/quiz/QuizQuestionCard.tsx)):**
-      - Instant feedback locking choices to prevent duplicate clicks and double scoring.
-      - Correct answer glows emerald with `✓`; incorrect user choice highlights coral/rose with `✕`.
-      - Expandable factual explanation box citing verified source archives.
-      - Full keyboard accessibility: keys `1`, `2`, `3`, `4` select choices, `Enter`/`Space` advances to the next question.
-      - Animated progress bar, score counter, and dynamic streak multiplier (`🔥 3 Streak!`).
-    - **Session Performance Summary ([`src/components/quiz/QuizSummary.tsx`](file:///C:/Users/kunal/3d/src/components/quiz/QuizSummary.tsx)):**
-      - Evaluated ratings: *Master Cartographer* (≥90%), *Senior Navigator* (≥70%), *World Explorer* (≥50%), and *Apprentice Scout* (<50%).
-      - Question-by-question review with explanations and direct *"Explore on Globe"* and *"Country Dossier"* links.
-      - Single-click replay with fresh question rotations and category switcher.
-    - **Routing & Navigation:** Available at `/quiz` with automatic redirect from `/learn`. Added `Quizzes` link to [`AppHeader.tsx`](file:///C:/Users/kunal/3d/src/components/layout/AppHeader.tsx).
+- **Phase 8 (Saved Countries & Virtual Tours):** **100% COMPLETE & VERIFIED.**
+  - **Screen H — Saved Places & Virtual Tours ([`/saved`](file:///C:/Users/kunal/3d/src/app/saved/page.tsx)):**
+    - Built personal workspace with two primary modes: **Saved Bookmarks** and **Virtual Tours**.
+    - **Defensive Storage Adapter ([`src/lib/storage-adapter.ts`](file:///C:/Users/kunal/3d/src/lib/storage-adapter.ts)):** Client-side adapter wrapping `localStorage` with schema versioning (`worldsphere_storage_v1`), safe try/catch parsing, and fallback recovery. Dispatches broadcast events for instant cross-component synchronization.
+    - **Reactive State Management ([`src/lib/saved-store.ts`](file:///C:/Users/kunal/3d/src/lib/saved-store.ts)):** Zustand store coordinating saved items, custom tour itineraries, and interactive 3D globe camera tour playback.
+    - **Universal Bookmark Controls:** Connected one-click bookmarking (⭐/★) across:
+      1. [`PlaceInformationPanel.tsx`](file:///C:/Users/kunal/3d/src/components/panel/PlaceInformationPanel.tsx) (in-workspace adjacent panel).
+      2. [`CountryHero.tsx`](file:///C:/Users/kunal/3d/src/components/country/CountryHero.tsx) (country workspace route).
+      3. [`DiscoveryCard.tsx`](file:///C:/Users/kunal/3d/src/components/discover/DiscoveryCard.tsx) (destination & culture discovery card).
+    - **Custom Tour Itinerary Builder ([`src/components/saved/CreateTourModal.tsx`](file:///C:/Users/kunal/3d/src/components/saved/CreateTourModal.tsx) & [`AddToTourModal.tsx`](file:///C:/Users/kunal/3d/src/components/saved/AddToTourModal.tsx)):**
+      - Create custom expeditions with custom titles, descriptions, and searchable country stops.
+      - Reorder stops with instant up/down repositioning, delete stops, and remove itineraries.
+      - Add any bookmarked country or destination to any tour in one click.
+    - **Curated Tour Itineraries:** Built-in expedition templates (*Seven Wonders of Civilization*, *Pacific Rim Exploration*).
+    - **Cinematic 3D Virtual Tour Player ([`src/components/saved/VirtualTourPlayerModal.tsx`](file:///C:/Users/kunal/3d/src/components/saved/VirtualTourPlayerModal.tsx)):**
+      - Floating HUD overlay anchored to the interactive 3D globe on the home screen.
+      - Automated camera flight: smoothly animates the camera to each stop's geographic coordinates (`lat`, `lon`, `zoom: 3.2`) while displaying stop narrative notes, country flag, stop timeline carousel, and *"Previous / Next Stop"* navigation.
+    - **Navigation Integration:** Added `Saved & Tours` link to [`AppHeader.tsx`](file:///C:/Users/kunal/3d/src/components/layout/AppHeader.tsx).
 
-- **Previous Completed Phases (Phase 1 through Phase 6):**
-  - **Critical Fixes:** Authentic World Bank nominal GDP per capita dataset ([`gdp-per-capita.json`](file:///C:/Users/kunal/3d/src/data/gdp-per-capita.json)), 6-tier color ramp, and elimination of the initial white globe glitch via Drei `useTexture` with module preloading and Suspense.
+- **Previous Completed Phases (Phase 1 through Phase 7):**
+  - **Phase 7:** Quizzes & Learning Center ([`/quiz`](file:///C:/Users/kunal/3d/src/app/quiz/page.tsx) and `/learn`), verified question bank, keyboard controls, immediate verification, session summary.
   - **Phase 6:** Culture & Destination Discovery ([`/discover`](file:///C:/Users/kunal/3d/src/app/discover/page.tsx)) and Global Sovereign Rankings ([`/rankings`](file:///C:/Users/kunal/3d/src/app/rankings/page.tsx)).
+  - **Critical Fixes:** Authentic World Bank nominal GDP per capita dataset ([`gdp-per-capita.json`](file:///C:/Users/kunal/3d/src/data/gdp-per-capita.json)), 6-tier color ramp, and elimination of the initial white globe glitch via Drei `useTexture` with module preloading and Suspense.
   - **Phase 5:** Thematic choropleths (Population, GDP per capita, Density), layer selector, interactive legend.
   - **Phase 4:** Country Comparison Studio ([`/compare`](file:///C:/Users/kunal/3d/src/app/compare/page.tsx)).
   - **Interface Redesign:** Split-screen 3D globe workspace with in-place adjacent information panel.
   - **Phase 1, 2, 3:** Interactive 3D globe, canonical country registry, dynamic workspace route (`/country/[code]`).
 
-- **Build & Quality Gates:** TypeScript (`tsc --noEmit`), ESLint (`eslint src`), and production build (`next build`) pass with zero errors across all 8 application routes.
+- **Build & Quality Gates:** TypeScript (`tsc --noEmit`), ESLint (`eslint src`), and production build (`next build`) pass with zero errors across all 9 application routes.
 
 ---
 
@@ -53,21 +52,22 @@
 | **Phase 5** | Geographic & Statistical Layers | 🟢 Complete (100%) | Thematic choropleths (Population, GDP per capita, Density), layer selector, interactive legend. |
 | **Phase 6** | Discovery, Rankings & Media | 🟢 Complete (100%) | Screen E `/discover` & Screen F `/rankings`, curated cards, leaderboards, search & category filters. |
 | **Phase 7** | Quizzes & Learning Center | 🟢 Complete (100%) | Screen G `/quiz`, capital, flag, geography, landmark quiz modes, keyboard nav, instant feedback. |
-| **Phase 8** | Saved Countries & Virtual Tours | ⚪ Next Up (0%) | LocalStorage manager for collections and customizable itineraries. |
-| **Phase 9** | Local Time | ⚪ Pending (0%) | IANA timezone resolution & live local time display. |
+| **Phase 8** | Saved Countries & Virtual Tours | 🟢 Complete (100%) | Screen H `/saved`, bookmarking adapter, custom tour creator, cinematic 3D flight player HUD. |
+| **Phase 9** | Local Time | ⚪ Next Up (0%) | IANA timezone resolution & live local time display. |
 | **Phase 10** | Hardening, Performance & Deployment | ⚪ Pending (0%) | Final audits, bundle optimization, and hosting validation. |
 
 ---
 
 ## 3. Verified Codebase Artifacts
 
-- **`src/types/quiz.ts`**: Types for Quiz questions, categories, user answers, and session summaries.
-- **`src/data/quiz-questions.json`**: Verified factual question bank.
-- **`src/lib/quiz-service.ts`**: Session generation, Fisher-Yates choice shuffling with index mapping, and score computation.
-- **`src/components/quiz/QuizLobby.tsx`**: Category, difficulty, and question count selector.
-- **`src/components/quiz/QuizQuestionCard.tsx`**: Active card with immediate feedback, lock state, explanation, and keyboard shortcuts.
-- **`src/components/quiz/QuizSummary.tsx`**: End-of-session evaluation, answer reviews, and retry actions.
-- **`src/components/quiz/QuizView.tsx`**: Interactive quiz coordinator.
-- **`src/app/quiz/page.tsx`**: Route page for Screen G (`/quiz`).
-- **`src/app/learn/page.tsx`**: Route redirect to `/quiz`.
-- **`src/components/layout/AppHeader.tsx`**: Navigation with Explore, Discover, Rankings, Compare, and Quizzes.
+- **`src/types/saved.ts`**: Types for Saved items, tour stops, virtual tours, and storage schema.
+- **`src/lib/storage-adapter.ts`**: Defensive localStorage persistence adapter with curated tour templates.
+- **`src/lib/saved-store.ts`**: Reactive Zustand store managing saved items and 3D globe virtual tour playback.
+- **`src/components/saved/SavedItemsList.tsx`**: Filterable list of bookmarked countries and destinations.
+- **`src/components/saved/VirtualToursList.tsx`**: Tour itinerary manager with stop reordering and player launch.
+- **`src/components/saved/VirtualTourPlayerModal.tsx`**: Floating 3D Virtual Tour player HUD with globe camera flight controls.
+- **`src/components/saved/CreateTourModal.tsx`**: Custom tour itinerary creator with country search.
+- **`src/components/saved/AddToTourModal.tsx`**: One-click modal to add any bookmark to existing itineraries.
+- **`src/components/saved/SavedStudioView.tsx`**: Main Saved and Virtual Tours studio coordinator.
+- **`src/app/saved/page.tsx`**: Route page for Screen H (`/saved`).
+- **`src/components/layout/AppHeader.tsx`**: Navigation updated with Explore, Discover, Rankings, Compare, Quizzes, and Saved & Tours.

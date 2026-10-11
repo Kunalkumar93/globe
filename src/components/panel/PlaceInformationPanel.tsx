@@ -7,6 +7,7 @@ import {
   getCuratedPlacesForCountry,
 } from "@/lib/curated-places";
 import { useExploreStore } from "@/lib/explore-store";
+import { useSavedStore } from "@/lib/saved-store";
 
 interface PlaceInformationPanelProps {
   profile: CountryProfile;
@@ -30,60 +31,35 @@ export default function PlaceInformationPanel({
   const identity = getNationalIdentity(record.code);
   const curatedItems = getCuratedPlacesForCountry(record.code);
 
-  const [isSaved, setIsSaved] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      const saved = localStorage.getItem("worldsphere_saved_countries");
-      return saved ? (JSON.parse(saved) as string[]).includes(record.code) : false;
-    } catch {
-      return false;
-    }
-  });
-
-  const [isTravelList, setIsTravelList] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      const list = localStorage.getItem("worldsphere_travel_list");
-      return list ? (JSON.parse(list) as string[]).includes(record.code) : false;
-    } catch {
-      return false;
-    }
-  });
+  const { isSaved: checkIsSaved, toggleSaveCountry, tours, addStop } = useSavedStore();
+  const isSaved = checkIsSaved(`country:${record.code}`);
 
   const [isPlayingAnthem, setIsPlayingAnthem] = useState(false);
   const [photoSlideIndex, setPhotoSlideIndex] = useState(0);
 
   const handleToggleSave = () => {
-    try {
-      const raw = localStorage.getItem("worldsphere_saved_countries");
-      let list: string[] = raw ? JSON.parse(raw) : [];
-      if (list.includes(record.code)) {
-        list = list.filter((c) => c !== record.code);
-        setIsSaved(false);
-      } else {
-        list.push(record.code);
-        setIsSaved(true);
-      }
-      localStorage.setItem("worldsphere_saved_countries", JSON.stringify(list));
-    } catch {
-      // ignore
-    }
+    toggleSaveCountry(record);
   };
 
+  const isTravelList = tours.some((t) =>
+    t.stops.some((s) => s.countryCode === record.code)
+  );
+
   const handleToggleTravelList = () => {
-    try {
-      const raw = localStorage.getItem("worldsphere_travel_list");
-      let list: string[] = raw ? JSON.parse(raw) : [];
-      if (list.includes(record.code)) {
-        list = list.filter((c) => c !== record.code);
-        setIsTravelList(false);
-      } else {
-        list.push(record.code);
-        setIsTravelList(true);
+    if (tours.length > 0) {
+      const tour = tours[0];
+      const hasStop = tour.stops.some((s) => s.countryCode === record.code);
+      if (!hasStop) {
+        addStop(tour.id, {
+          id: `stop-${record.code}-${Date.now()}`,
+          itemId: `country:${record.code}`,
+          title: record.name,
+          countryCode: record.code,
+          flagEmoji: record.flagEmoji || "🌐",
+          coordinates: record.coordinates || { lat: 0, lon: 0 },
+          notes: record.region || "Sovereign Nation",
+        });
       }
-      localStorage.setItem("worldsphere_travel_list", JSON.stringify(list));
-    } catch {
-      // ignore
     }
   };
 
