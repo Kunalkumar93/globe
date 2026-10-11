@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import GlobeControls from "./GlobeControls";
 import GlobeTooltip from "./GlobeTooltip";
+import GlobeLayerLegend from "./GlobeLayerLegend";
 import type { CountryRecord } from "@/types/country";
 import { getAllCountrySummaries } from "@/lib/country-registry";
 import { useExploreStore } from "@/lib/explore-store";
@@ -138,6 +139,9 @@ export default function GlobeCanvas() {
         autoRotate={autoRotate}
         onToggleAutoRotate={() => setAutoRotate((prev) => !prev)}
       />
+
+      {/* Floating Active Layer Legend */}
+      <GlobeLayerLegend />
     </div>
   );
 }

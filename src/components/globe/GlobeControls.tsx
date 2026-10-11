@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import GlobeLayerSelector from "./GlobeLayerSelector";
 
 interface GlobeControlsProps {
   onZoomIn: () => void;
@@ -105,6 +106,11 @@ export default function GlobeControls({
             />
           </svg>
         </button>
+
+        <div className="h-[1px] bg-[var(--color-border)] my-0.5 mx-1" />
+
+        {/* Data Layers Selector */}
+        <GlobeLayerSelector />
       </div>
     </div>
   );

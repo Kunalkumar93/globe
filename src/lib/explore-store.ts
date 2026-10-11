@@ -29,6 +29,9 @@ interface ExploreState {
   // Globe camera focus target
   cameraTarget: { lat: number; lon: number; zoom?: number } | null;
 
+  // Active Geographic / Statistical Data Layer
+  activeLayerId: import("@/types/layers").DataLayerId;
+
   // Actions
   selectCountry: (code: string) => Promise<void>;
   selectPlace: (place: SelectedPlace) => void;
@@ -37,6 +40,7 @@ interface ExploreState {
   openPanel: () => void;
   setActiveTab: (tab: string) => void;
   focusCountryOnGlobe: (code: string) => void;
+  setActiveLayer: (layerId: import("@/types/layers").DataLayerId) => void;
 }
 
 export const useExploreStore = create<ExploreState>((set, get) => ({
@@ -47,6 +51,11 @@ export const useExploreStore = create<ExploreState>((set, get) => ({
   isPanelOpen: false,
   activeTab: "overview",
   cameraTarget: null,
+  activeLayerId: "none",
+
+  setActiveLayer: (layerId) => {
+    set({ activeLayerId: layerId });
+  },
 
   selectCountry: async (code: string) => {
     const normalized = code.toUpperCase().trim();

@@ -18,6 +18,7 @@ import {
 import { getCountryByCode } from "@/lib/country-registry";
 import type { CountryRecord } from "@/types/country";
 import { useExploreStore } from "@/lib/explore-store";
+import { DATA_LAYERS, renderChoroplethCanvas } from "@/lib/data-layers";
 
 const GLOBE_RADIUS = 2.0;
 
@@ -86,6 +87,21 @@ function EarthMesh({
       isMounted = false;
     };
   }, []);
+
+  // Active data layer from store
+  const activeLayerId = useExploreStore((s) => s.activeLayerId);
+
+  // Dynamic Choropleth Canvas Texture when layer is active
+  const choroplethTexture = useMemo(() => {
+    if (activeLayerId === "none" || features.length === 0) return null;
+    const layer = DATA_LAYERS[activeLayerId];
+    if (!layer) return null;
+    const canvas = renderChoroplethCanvas(layer, features, 2048, 1024);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }, [activeLayerId, features]);
 
   // Borders geometry
   const bordersGeo = useMemo(() => {
@@ -169,12 +185,12 @@ function EarthMesh({
       >
         <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
         <meshStandardMaterial
-          map={textures.map || undefined}
-          bumpMap={textures.bumpMap || undefined}
-          bumpScale={0.04}
-          roughness={0.7}
-          metalness={0.1}
-          color={textures.map ? 0xffffff : 0x0a162b}
+          map={(choroplethTexture || textures.map) || undefined}
+          bumpMap={activeLayerId === "none" ? textures.bumpMap || undefined : undefined}
+          bumpScale={activeLayerId === "none" ? 0.04 : 0}
+          roughness={activeLayerId === "none" ? 0.7 : 0.85}
+          metalness={activeLayerId === "none" ? 0.1 : 0.05}
+          color={choroplethTexture ? 0xffffff : textures.map ? 0xffffff : 0x0a162b}
         />
       </mesh>
 
@@ -182,9 +198,9 @@ function EarthMesh({
       {bordersGeo && (
         <lineSegments geometry={bordersGeo}>
           <lineBasicMaterial
-            color={new THREE.Color("#2BA8B8")}
+            color={activeLayerId === "none" ? new THREE.Color("#2BA8B8") : new THREE.Color("#55D6E8")}
             transparent
-            opacity={0.35}
+            opacity={activeLayerId === "none" ? 0.35 : 0.65}
             depthWrite={false}
           />
         </lineSegments>
