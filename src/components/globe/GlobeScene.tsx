@@ -1,0 +1,316 @@
+"use client";
+
+import React, { useRef, useState, useEffect, useMemo } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import * as THREE from "three";
+import {
+  type GeoFeature,
+  type GeoFeatureCollection,
+  computeFeatureBBox,
+  findCountryAtPoint,
+  vector3ToLatLon,
+  buildBordersGeometry,
+  buildFeatureBorderGeometry,
+} from "@/lib/geo-utils";
+import { getCountryByCode } from "@/lib/country-registry";
+import type { CountryRecord } from "@/types/country";
+
+const GLOBE_RADIUS = 2.0;
+
+// Atmosphere Rim Shader
+const AtmosphereShader = {
+  vertexShader: `
+    varying vec3 vNormal;
+    void main() {
+      vNormal = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vNormal;
+    void main() {
+      float intensity = pow(0.65 - dot(vNormal, vec3(0, 0, 1.0)), 2.2);
+      gl_FragColor = vec4(0.33, 0.84, 0.91, 1.0) * intensity * 0.75;
+    }
+  `,
+};
+
+interface EarthMeshProps {
+  features: GeoFeature[];
+  hoveredCode: string | null;
+  onHoverCountry: (
+    country: CountryRecord | null,
+    screenPos: { x: number; y: number } | null
+  ) => void;
+  onSelectCountry: (code: string) => void;
+  setIsInteracting: (interacting: boolean) => void;
+}
+
+function EarthMesh({
+  features,
+  hoveredCode,
+  onHoverCountry,
+  onSelectCountry,
+  setIsInteracting,
+}: EarthMeshProps) {
+  const earthRef = useRef<THREE.Mesh>(null);
+
+  // Load textures safely
+  const [textures, setTextures] = useState<{
+    map: THREE.Texture | null;
+    bumpMap: THREE.Texture | null;
+  }>({ map: null, bumpMap: null });
+
+  useEffect(() => {
+    const loader = new THREE.TextureLoader();
+    let isMounted = true;
+
+    loader.load("/textures/earth-blue-marble.jpg", (map) => {
+      map.colorSpace = THREE.SRGBColorSpace;
+      if (isMounted) setTextures((prev) => ({ ...prev, map }));
+    });
+
+    loader.load("/textures/earth-topology.png", (bumpMap) => {
+      if (isMounted) setTextures((prev) => ({ ...prev, bumpMap }));
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Borders geometry
+  const bordersGeo = useMemo(() => {
+    if (features.length === 0) return null;
+    return buildBordersGeometry(features, GLOBE_RADIUS + 0.003);
+  }, [features]);
+
+  // Highlighted feature border
+  const highlightedGeo = useMemo(() => {
+    if (!hoveredCode || features.length === 0) return null;
+    const feat = features.find((f) => f.code === hoveredCode);
+    if (!feat) return null;
+    return buildFeatureBorderGeometry(feat, GLOBE_RADIUS + 0.006);
+  }, [hoveredCode, features]);
+
+  // Pointer move handler
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handlePointerMove = (e: any) => {
+    e.stopPropagation();
+    if (!e.point) return;
+
+    const { lat, lon } = vector3ToLatLon(e.point, GLOBE_RADIUS);
+    const hit = findCountryAtPoint(lat, lon, features);
+
+    if (hit && hit.code) {
+      const country = getCountryByCode(hit.code);
+      onHoverCountry(country || null, { x: e.clientX, y: e.clientY });
+    } else {
+      onHoverCountry(null, null);
+    }
+  };
+
+  const handlePointerOut = () => {
+    onHoverCountry(null, null);
+  };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleClick = (e: any) => {
+    e.stopPropagation();
+    if (!e.point) return;
+    const { lat, lon } = vector3ToLatLon(e.point, GLOBE_RADIUS);
+    const hit = findCountryAtPoint(lat, lon, features);
+    if (hit && hit.code) {
+      onSelectCountry(hit.code);
+    }
+  };
+
+  return (
+    <group>
+      {/* Base Earth Sphere */}
+      <mesh
+        ref={earthRef}
+        onPointerMove={handlePointerMove}
+        onPointerOut={handlePointerOut}
+        onPointerDown={() => setIsInteracting(true)}
+        onPointerUp={() => setIsInteracting(false)}
+        onClick={handleClick}
+      >
+        <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
+        <meshStandardMaterial
+          map={textures.map || undefined}
+          bumpMap={textures.bumpMap || undefined}
+          bumpScale={0.04}
+          roughness={0.7}
+          metalness={0.1}
+          color={textures.map ? 0xffffff : 0x152236}
+        />
+      </mesh>
+
+      {/* Country Borders LineSegments */}
+      {bordersGeo && (
+        <lineSegments geometry={bordersGeo}>
+          <lineBasicMaterial
+            color={new THREE.Color("#2BA8B8")}
+            transparent
+            opacity={0.35}
+            depthWrite={false}
+          />
+        </lineSegments>
+      )}
+
+      {/* Hovered / Selected Country Highlight */}
+      {highlightedGeo && (
+        <lineSegments geometry={highlightedGeo}>
+          <lineBasicMaterial
+            color={new THREE.Color("#55D6E8")}
+            transparent
+            opacity={0.95}
+            linewidth={2}
+            depthWrite={false}
+          />
+        </lineSegments>
+      )}
+
+      {/* Atmosphere Rim Glow */}
+      <mesh>
+        <sphereGeometry args={[GLOBE_RADIUS * 1.08, 64, 64]} />
+        <shaderMaterial
+          vertexShader={AtmosphereShader.vertexShader}
+          fragmentShader={AtmosphereShader.fragmentShader}
+          blending={THREE.AdditiveBlending}
+          side={THREE.BackSide}
+          transparent
+        />
+      </mesh>
+    </group>
+  );
+}
+
+// Controls bridge to expose controls ref to parent
+interface ControlsBridgeProps {
+  controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
+  autoRotate: boolean;
+  isInteracting: boolean;
+  setIsInteracting: (interacting: boolean) => void;
+}
+
+function ControlsBridge({
+  controlsRef,
+  autoRotate,
+  isInteracting,
+  setIsInteracting,
+}: ControlsBridgeProps) {
+  const { camera } = useThree();
+
+  useFrame(() => {
+    if (controlsRef.current) {
+      controlsRef.current.update();
+    }
+  });
+
+  return (
+    <OrbitControls
+      ref={(inst) => {
+        if (inst) controlsRef.current = inst;
+      }}
+      camera={camera}
+      enableDamping
+      dampingFactor={0.06}
+      minDistance={2.5}
+      maxDistance={7.5}
+      autoRotate={autoRotate && !isInteracting}
+      autoRotateSpeed={0.5}
+      onStart={() => setIsInteracting(true)}
+      onEnd={() => setIsInteracting(false)}
+    />
+  );
+}
+
+export interface GlobeSceneProps {
+  hoveredCode: string | null;
+  onHoverCountry: (
+    country: CountryRecord | null,
+    screenPos: { x: number; y: number } | null
+  ) => void;
+  onSelectCountry: (code: string) => void;
+  autoRotate: boolean;
+  controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
+}
+
+export default function GlobeScene({
+  hoveredCode,
+  onHoverCountry,
+  onSelectCountry,
+  autoRotate,
+  controlsRef,
+}: GlobeSceneProps) {
+  const [features, setFeatures] = useState<GeoFeature[]>([]);
+  const [isInteracting, setIsInteracting] = useState(false);
+
+  // Load GeoJSON country boundaries once
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/data/world-countries.json")
+      .then((res) => res.json())
+      .then((data: GeoFeatureCollection) => {
+        if (!isMounted) return;
+        // Precompute bounding boxes for ultra-fast hit testing
+        const enriched = data.features.map((f) => ({
+          ...f,
+          bbox: computeFeatureBBox(f),
+        }));
+        setFeatures(enriched);
+      })
+      .catch((err) => console.error("Error loading world boundaries:", err));
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  return (
+    <div className="w-full h-full relative cursor-grab active:cursor-grabbing select-none">
+      <Canvas
+        camera={{ position: [0, 1.2, 4.2], fov: 45 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        className="w-full h-full"
+      >
+        {/* Lights */}
+        <ambientLight intensity={1.1} />
+        <directionalLight position={[6, 3, 4]} intensity={2.2} />
+        <directionalLight position={[-4, -2, -3]} intensity={0.5} color="#55D6E8" />
+
+        {/* Cinematic Starfield */}
+        <Stars
+          radius={80}
+          depth={50}
+          count={3500}
+          factor={4}
+          saturation={0}
+          fade
+          speed={0.6}
+        />
+
+        {/* Earth & Boundaries */}
+        <EarthMesh
+          features={features}
+          hoveredCode={hoveredCode}
+          onHoverCountry={onHoverCountry}
+          onSelectCountry={onSelectCountry}
+          setIsInteracting={setIsInteracting}
+        />
+
+        {/* Camera Controls */}
+        <ControlsBridge
+          controlsRef={controlsRef}
+          autoRotate={autoRotate}
+          isInteracting={isInteracting}
+          setIsInteracting={setIsInteracting}
+        />
+      </Canvas>
+    </div>
+  );
+}
