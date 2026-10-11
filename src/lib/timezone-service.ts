@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, useMemo } from "react";
 import countryTimezonesData from "@/data/country-timezones.json";
 
 const countryTimezonesMap: Record<string, string[]> = countryTimezonesData;
@@ -219,16 +219,37 @@ export function getLocalTimeInfo(timeZone: string, date: Date = new Date()): Loc
   };
 }
 
+// Stable singleton tick store for useSyncExternalStore.
+// Snapshots must be immutable and only change when the store notifies subscribers.
+let currentTick = typeof window !== "undefined" ? Math.floor(Date.now() / 1000) * 1000 : 0;
+const tickListeners = new Set<() => void>();
+let tickerInterval: ReturnType<typeof setInterval> | null = null;
+
+function ensureTicker() {
+  if (typeof window === "undefined" || tickerInterval !== null) return;
+  tickerInterval = setInterval(() => {
+    currentTick = Date.now();
+    tickListeners.forEach((listener) => listener());
+  }, 1000);
+}
+
 function subscribeTick(callback: () => void) {
-  const timer = setInterval(callback, 1000);
-  return () => clearInterval(timer);
+  tickListeners.add(callback);
+  ensureTicker();
+  return () => {
+    tickListeners.delete(callback);
+    if (tickListeners.size === 0 && tickerInterval !== null) {
+      clearInterval(tickerInterval);
+      tickerInterval = null;
+    }
+  };
 }
 
-function getClientTime() {
-  return Date.now();
+function getClientTime(): number {
+  return currentTick;
 }
 
-function getServerTime() {
+function getServerTime(): number {
   return 0;
 }
 
@@ -239,12 +260,14 @@ function getServerTime() {
 export function useLiveLocalTime(timeZone?: string) {
   const timestamp = useSyncExternalStore(subscribeTick, getClientTime, getServerTime);
   const isMounted = timestamp > 0;
-  const targetDate = isMounted ? new Date(timestamp) : new Date(0);
   const targetZone = timeZone || "UTC";
-  const timeInfo = getLocalTimeInfo(targetZone, targetDate);
 
-  return {
-    ...timeInfo,
-    isMounted,
-  };
+  return useMemo(() => {
+    const targetDate = isMounted ? new Date(timestamp) : new Date(0);
+    const timeInfo = getLocalTimeInfo(targetZone, targetDate);
+    return {
+      ...timeInfo,
+      isMounted,
+    };
+  }, [targetZone, timestamp, isMounted]);
 }
