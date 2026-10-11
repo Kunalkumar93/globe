@@ -86,7 +86,7 @@ export async function getCountryProfile(
 ): Promise<CountryProfile | null> {
   const normalizedCode = code.toUpperCase().trim();
   const cached = profileCache.get(normalizedCode);
-  if (cached && Date.now() - cached.timestamp < PROFILE_TTL_MS) {
+  if (cached && performance.now() - cached.timestamp < PROFILE_TTL_MS) {
     return cached.data;
   }
 
@@ -119,7 +119,7 @@ export async function getCountryProfile(
       isEnriched: true,
     };
 
-    profileCache.set(normalizedCode, { data: profile, timestamp: Date.now() });
+    profileCache.set(normalizedCode, { data: profile, timestamp: performance.now() });
     return profile;
   })();
 
