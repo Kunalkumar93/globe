@@ -13,6 +13,7 @@ export interface SelectedPlace {
   description?: string;
   imageUrl?: string;
   coordinates?: { lat: number; lon: number };
+  timezone?: string;
 }
 
 interface ExploreState {

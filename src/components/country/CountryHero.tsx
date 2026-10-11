@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CountryRecord } from "@/types/country";
 
 import { useSavedStore } from "@/lib/saved-store";
+import { useLiveLocalTime, getPrimaryTimezone } from "@/lib/timezone-service";
 
 interface CountryHeroProps {
   country: CountryRecord;
@@ -14,6 +15,9 @@ interface CountryHeroProps {
 export default function CountryHero({ country, wikiUrl }: CountryHeroProps) {
   const { isSaved: checkIsSaved, toggleSaveCountry } = useSavedStore();
   const isSaved = checkIsSaved(`country:${country.code}`);
+
+  const primaryZone = country.timezones?.[0] || getPrimaryTimezone(country.code);
+  const liveTime = useLiveLocalTime(primaryZone);
 
   const handleToggleSave = () => {
     toggleSaveCountry(country);
@@ -71,6 +75,17 @@ export default function CountryHero({ country, wikiUrl }: CountryHeroProps) {
                   <span>•</span>
                   <span className="font-mono text-[11px]">
                     {country.coordinates.lat.toFixed(2)}°, {country.coordinates.lon.toFixed(2)}°
+                  </span>
+                </>
+              )}
+              {liveTime.isMounted && (
+                <>
+                  <span>•</span>
+                  <span className="flex items-center gap-1.5 font-mono text-[11px] px-2 py-0.5 rounded bg-[#152236] text-[#55D6E8] border border-[#55D6E8]/30">
+                    <span>{liveTime.isDaytime ? "☀️" : "🌙"}</span>
+                    <span className="font-semibold">{liveTime.time24}</span>
+                    <span className="text-[#94A3B8] text-[10px]">{liveTime.timeZoneAbbr}</span>
+                    <span className="text-[#94A3B8] text-[10px]">({liveTime.utcOffset})</span>
                   </span>
                 </>
               )}

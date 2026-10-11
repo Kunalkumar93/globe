@@ -30,7 +30,9 @@
       "lat": 12.5,
       "lon": -69.96666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/Aruba"
+    ],
     "wikiTitle": "Aruba",
     "wikiUrl": "https://en.wikipedia.org/wiki/Aruba",
     "sources": [
@@ -135,7 +137,9 @@
       "lat": -12.5,
       "lon": 18.5
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Luanda"
+    ],
     "wikiTitle": "Angola",
     "wikiUrl": "https://en.wikipedia.org/wiki/Angola",
     "sources": [
@@ -183,7 +187,9 @@
       "lat": 18.25,
       "lon": -63.16666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/Anguilla"
+    ],
     "wikiTitle": "Anguilla",
     "wikiUrl": "https://en.wikipedia.org/wiki/Anguilla",
     "sources": [
@@ -234,7 +240,9 @@
       "lat": 60.116667,
       "lon": 19.9
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Mariehamn"
+    ],
     "wikiTitle": "Åland Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/%C3%85land_Islands",
     "sources": [
@@ -339,7 +347,9 @@
       "lat": 42.5,
       "lon": 1.5
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Andorra"
+    ],
     "wikiTitle": "Andorra",
     "wikiUrl": "https://en.wikipedia.org/wiki/Andorra",
     "sources": [
@@ -448,7 +458,9 @@
       "lon": -64
     },
     "timezones": [
-      "America/Argentina/Buenos_Aires"
+      "America/Argentina/Buenos_Aires",
+      "America/Argentina/Cordoba",
+      "America/Argentina/Mendoza"
     ],
     "wikiTitle": "Argentina",
     "wikiUrl": "https://en.wikipedia.org/wiki/Argentina",
@@ -500,7 +512,9 @@
       "lat": 40,
       "lon": 45
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Yerevan"
+    ],
     "wikiTitle": "Armenia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Armenia",
     "sources": [
@@ -552,7 +566,9 @@
       "lat": -14.33333333,
       "lon": -170
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Pago_Pago"
+    ],
     "wikiTitle": "American Samoa",
     "wikiUrl": "https://en.wikipedia.org/wiki/American_Samoa",
     "sources": [
@@ -591,7 +607,11 @@
       "lat": -90,
       "lon": 0
     },
-    "timezones": [],
+    "timezones": [
+      "Antarctica/McMurdo",
+      "Antarctica/Palmer",
+      "Antarctica/Rothera"
+    ],
     "wikiTitle": "Antarctica",
     "wikiUrl": "https://en.wikipedia.org/wiki/Antarctica",
     "sources": [
@@ -639,7 +659,9 @@
       "lat": -49.25,
       "lon": 69.167
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Kerguelen"
+    ],
     "wikiTitle": "French Southern and Antarctic Lands",
     "wikiUrl": "https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands",
     "sources": [
@@ -687,7 +709,9 @@
       "lat": 17.05,
       "lon": -61.8
     },
-    "timezones": [],
+    "timezones": [
+      "America/Antigua"
+    ],
     "wikiTitle": "Antigua and Barbuda",
     "wikiUrl": "https://en.wikipedia.org/wiki/Antigua_and_Barbuda",
     "sources": [
@@ -742,9 +766,11 @@
       "Australia/Sydney",
       "Australia/Melbourne",
       "Australia/Brisbane",
-      "Australia/Perth",
       "Australia/Adelaide",
-      "Australia/Darwin"
+      "Australia/Perth",
+      "Australia/Darwin",
+      "Australia/Hobart",
+      "Australia/Lord_Howe"
     ],
     "wikiTitle": "Australia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Australia",
@@ -851,7 +877,9 @@
       "lat": 40.5,
       "lon": 47.5
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Baku"
+    ],
     "wikiTitle": "Azerbaijan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Azerbaijan",
     "sources": [
@@ -903,7 +931,9 @@
       "lat": -3.5,
       "lon": 30
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Bujumbura"
+    ],
     "wikiTitle": "Burundi",
     "wikiUrl": "https://en.wikipedia.org/wiki/Burundi",
     "sources": [
@@ -961,7 +991,9 @@
       "lat": 50.83333333,
       "lon": 4
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Brussels"
+    ],
     "wikiTitle": "Belgium",
     "wikiUrl": "https://en.wikipedia.org/wiki/Belgium",
     "sources": [
@@ -1011,7 +1043,9 @@
       "lat": 9.5,
       "lon": 2.25
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Porto-Novo"
+    ],
     "wikiTitle": "Benin",
     "wikiUrl": "https://en.wikipedia.org/wiki/Benin",
     "sources": [
@@ -1059,7 +1093,9 @@
       "lat": 13,
       "lon": -2
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Ouagadougou"
+    ],
     "wikiTitle": "Burkina Faso",
     "wikiUrl": "https://en.wikipedia.org/wiki/Burkina_Faso",
     "sources": [
@@ -1164,7 +1200,9 @@
       "lat": 43,
       "lon": 25
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Sofia"
+    ],
     "wikiTitle": "Bulgaria",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bulgaria",
     "sources": [
@@ -1214,7 +1252,9 @@
       "lat": 26,
       "lon": 50.55
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Bahrain"
+    ],
     "wikiTitle": "Bahrain",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bahrain",
     "sources": [
@@ -1268,7 +1308,9 @@
       "lat": 24.25,
       "lon": -76
     },
-    "timezones": [],
+    "timezones": [
+      "America/Nassau"
+    ],
     "wikiTitle": "Bahamas",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bahamas",
     "sources": [
@@ -1320,7 +1362,9 @@
       "lat": 44,
       "lon": 18
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Sarajevo"
+    ],
     "wikiTitle": "Bosnia and Herzegovina",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina",
     "sources": [
@@ -1371,7 +1415,9 @@
       "lat": 18.5,
       "lon": -63.41666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/St_Barthelemy"
+    ],
     "wikiTitle": "Saint Barthélemy",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Barth%C3%A9lemy",
     "sources": [
@@ -1425,7 +1471,9 @@
       "lat": -15.95,
       "lon": -5.72
     },
-    "timezones": [],
+    "timezones": [
+      "Atlantic/St_Helena"
+    ],
     "wikiTitle": "Saint Helena, Ascension and Tristan da Cunha",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Helena%2C_Ascension_and_Tristan_da_Cunha",
     "sources": [
@@ -1478,7 +1526,9 @@
       "lat": 53,
       "lon": 28
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Minsk"
+    ],
     "wikiTitle": "Belarus",
     "wikiUrl": "https://en.wikipedia.org/wiki/Belarus",
     "sources": [
@@ -1528,7 +1578,9 @@
       "lat": 17.25,
       "lon": -88.75
     },
-    "timezones": [],
+    "timezones": [
+      "America/Belize"
+    ],
     "wikiTitle": "Belize",
     "wikiUrl": "https://en.wikipedia.org/wiki/Belize",
     "sources": [
@@ -1579,7 +1631,9 @@
       "lat": 32.33333333,
       "lon": -64.75
     },
-    "timezones": [],
+    "timezones": [
+      "Atlantic/Bermuda"
+    ],
     "wikiTitle": "Bermuda",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bermuda",
     "sources": [
@@ -1638,7 +1692,9 @@
       "lat": -17,
       "lon": -65
     },
-    "timezones": [],
+    "timezones": [
+      "America/La_Paz"
+    ],
     "wikiTitle": "Bolivia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bolivia",
     "sources": [
@@ -1690,7 +1746,9 @@
       "lat": 12.18,
       "lon": -68.25
     },
-    "timezones": [],
+    "timezones": [
+      "America/Kralendijk"
+    ],
     "wikiTitle": "Caribbean Netherlands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Caribbean_Netherlands",
     "sources": [
@@ -1745,9 +1803,13 @@
     },
     "timezones": [
       "America/Sao_Paulo",
+      "America/Rio_Branco",
       "America/Manaus",
       "America/Belem",
-      "America/Fortaleza"
+      "America/Fortaleza",
+      "America/Recife",
+      "America/Cuiaba",
+      "America/Noronha"
     ],
     "wikiTitle": "Brazil",
     "wikiUrl": "https://en.wikipedia.org/wiki/Brazil",
@@ -1796,7 +1858,9 @@
       "lat": 13.16666666,
       "lon": -59.53333333
     },
-    "timezones": [],
+    "timezones": [
+      "America/Barbados"
+    ],
     "wikiTitle": "Barbados",
     "wikiUrl": "https://en.wikipedia.org/wiki/Barbados",
     "sources": [
@@ -1852,7 +1916,9 @@
       "lat": 4.5,
       "lon": 114.66666666
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Brunei"
+    ],
     "wikiTitle": "Brunei",
     "wikiUrl": "https://en.wikipedia.org/wiki/Brunei",
     "sources": [
@@ -1906,7 +1972,9 @@
       "lat": 27.5,
       "lon": 90.5
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Thimphu"
+    ],
     "wikiTitle": "Bhutan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bhutan",
     "sources": [
@@ -1949,7 +2017,9 @@
       "lat": -54.43333333,
       "lon": 3.4
     },
-    "timezones": [],
+    "timezones": [
+      "UTC"
+    ],
     "wikiTitle": "Bouvet Island",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bouvet_Island",
     "sources": [
@@ -2000,7 +2070,9 @@
       "lat": -22,
       "lon": 24
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Gaborone"
+    ],
     "wikiTitle": "Botswana",
     "wikiUrl": "https://en.wikipedia.org/wiki/Botswana",
     "sources": [
@@ -2050,7 +2122,9 @@
       "lat": 7,
       "lon": 21
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Bangui"
+    ],
     "wikiTitle": "Central African Republic",
     "wikiUrl": "https://en.wikipedia.org/wiki/Central_African_Republic",
     "sources": [
@@ -2102,11 +2176,14 @@
       "lon": -95
     },
     "timezones": [
-      "America/Toronto",
-      "America/Vancouver",
-      "America/Winnipeg",
+      "America/St_Johns",
       "America/Halifax",
-      "America/St_Johns"
+      "America/Toronto",
+      "America/Winnipeg",
+      "America/Edmonton",
+      "America/Vancouver",
+      "America/Whitehorse",
+      "America/Yellowknife"
     ],
     "wikiTitle": "Canada",
     "wikiUrl": "https://en.wikipedia.org/wiki/Canada",
@@ -2157,7 +2234,9 @@
       "lat": -12.5,
       "lon": 96.83333333
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Cocos"
+    ],
     "wikiTitle": "Cocos (Keeling) Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands",
     "sources": [
@@ -2271,6 +2350,7 @@
     },
     "timezones": [
       "America/Santiago",
+      "America/Punta_Arenas",
       "Pacific/Easter"
     ],
     "wikiTitle": "Chile",
@@ -2331,7 +2411,8 @@
       "lon": 105
     },
     "timezones": [
-      "Asia/Shanghai"
+      "Asia/Shanghai",
+      "Asia/Urumqi"
     ],
     "wikiTitle": "China",
     "wikiUrl": "https://en.wikipedia.org/wiki/China",
@@ -2384,7 +2465,9 @@
       "lat": 8,
       "lon": -5
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Abidjan"
+    ],
     "wikiTitle": "Ivory Coast",
     "wikiUrl": "https://en.wikipedia.org/wiki/Ivory_Coast",
     "sources": [
@@ -2435,7 +2518,9 @@
       "lat": 6,
       "lon": 12
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Douala"
+    ],
     "wikiTitle": "Cameroon",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cameroon",
     "sources": [
@@ -2549,7 +2634,9 @@
       "lat": -1,
       "lon": 15
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Brazzaville"
+    ],
     "wikiTitle": "Republic of the Congo",
     "wikiUrl": "https://en.wikipedia.org/wiki/Republic_of_the_Congo",
     "sources": [
@@ -2604,7 +2691,9 @@
       "lat": -21.23333333,
       "lon": -159.76666666
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Rarotonga"
+    ],
     "wikiTitle": "Cook Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cook_Islands",
     "sources": [
@@ -2713,7 +2802,9 @@
       "lat": -12.16666666,
       "lon": 44.25
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Comoro"
+    ],
     "wikiTitle": "Comoros",
     "wikiUrl": "https://en.wikipedia.org/wiki/Comoros",
     "sources": [
@@ -2818,7 +2909,9 @@
       "lat": 10,
       "lon": -84
     },
-    "timezones": [],
+    "timezones": [
+      "America/Costa_Rica"
+    ],
     "wikiTitle": "Costa Rica",
     "wikiUrl": "https://en.wikipedia.org/wiki/Costa_Rica",
     "sources": [
@@ -2873,7 +2966,9 @@
       "lat": 21.5,
       "lon": -80
     },
-    "timezones": [],
+    "timezones": [
+      "America/Havana"
+    ],
     "wikiTitle": "Cuba",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cuba",
     "sources": [
@@ -2928,7 +3023,9 @@
       "lat": 12.116667,
       "lon": -68.933333
     },
-    "timezones": [],
+    "timezones": [
+      "America/Curacao"
+    ],
     "wikiTitle": "Curaçao",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cura%C3%A7ao",
     "sources": [
@@ -2977,7 +3074,9 @@
       "lat": -10.5,
       "lon": 105.66666666
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Christmas"
+    ],
     "wikiTitle": "Christmas Island",
     "wikiUrl": "https://en.wikipedia.org/wiki/Christmas_Island",
     "sources": [
@@ -3025,7 +3124,9 @@
       "lat": 19.5,
       "lon": -80.5
     },
-    "timezones": [],
+    "timezones": [
+      "America/Cayman"
+    ],
     "wikiTitle": "Cayman Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cayman_Islands",
     "sources": [
@@ -3079,7 +3180,10 @@
       "lat": 35,
       "lon": 33
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Nicosia",
+      "Asia/Famagusta"
+    ],
     "wikiTitle": "Cyprus",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cyprus",
     "sources": [
@@ -3130,7 +3234,9 @@
       "lat": 49.75,
       "lon": 15.5
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Prague"
+    ],
     "wikiTitle": "Czechia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Czechia",
     "sources": [
@@ -3240,7 +3346,9 @@
       "lat": 11.5,
       "lon": 43
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Djibouti"
+    ],
     "wikiTitle": "Djibouti",
     "wikiUrl": "https://en.wikipedia.org/wiki/Djibouti",
     "sources": [
@@ -3291,7 +3399,9 @@
       "lat": 15.41666666,
       "lon": -61.33333333
     },
-    "timezones": [],
+    "timezones": [
+      "America/Dominica"
+    ],
     "wikiTitle": "Dominica",
     "wikiUrl": "https://en.wikipedia.org/wiki/Dominica",
     "sources": [
@@ -3342,7 +3452,9 @@
       "lat": 56,
       "lon": 10
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Copenhagen"
+    ],
     "wikiTitle": "Denmark",
     "wikiUrl": "https://en.wikipedia.org/wiki/Denmark",
     "sources": [
@@ -3390,7 +3502,9 @@
       "lat": 19,
       "lon": -70.66666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/Santo_Domingo"
+    ],
     "wikiTitle": "Dominican Republic",
     "wikiUrl": "https://en.wikipedia.org/wiki/Dominican_Republic",
     "sources": [
@@ -3495,7 +3609,10 @@
       "lat": -2,
       "lon": -77.5
     },
-    "timezones": [],
+    "timezones": [
+      "America/Guayaquil",
+      "Pacific/Galapagos"
+    ],
     "wikiTitle": "Ecuador",
     "wikiUrl": "https://en.wikipedia.org/wiki/Ecuador",
     "sources": [
@@ -3605,7 +3722,9 @@
       "lat": 15,
       "lon": 39
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Asmara"
+    ],
     "wikiTitle": "Eritrea",
     "wikiUrl": "https://en.wikipedia.org/wiki/Eritrea",
     "sources": [
@@ -3666,7 +3785,9 @@
       "lat": 24.5,
       "lon": -13
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/El_Aaiun"
+    ],
     "wikiTitle": "Western Sahara",
     "wikiUrl": "https://en.wikipedia.org/wiki/Western_Sahara",
     "sources": [
@@ -3721,7 +3842,8 @@
     },
     "timezones": [
       "Europe/Madrid",
-      "Atlantic/Canary"
+      "Atlantic/Canary",
+      "Africa/Ceuta"
     ],
     "wikiTitle": "Spain",
     "wikiUrl": "https://en.wikipedia.org/wiki/Spain",
@@ -3773,7 +3895,9 @@
       "lat": 59,
       "lon": 26
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Tallinn"
+    ],
     "wikiTitle": "Estonia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Estonia",
     "sources": [
@@ -3882,7 +4006,9 @@
       "lat": 64,
       "lon": 26
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Helsinki"
+    ],
     "wikiTitle": "Finland",
     "wikiUrl": "https://en.wikipedia.org/wiki/Finland",
     "sources": [
@@ -3990,7 +4116,9 @@
       "lat": -51.75,
       "lon": -59
     },
-    "timezones": [],
+    "timezones": [
+      "Atlantic/Stanley"
+    ],
     "wikiTitle": "Falkland Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Falkland_Islands",
     "sources": [
@@ -4101,7 +4229,9 @@
       "lat": 62,
       "lon": -7
     },
-    "timezones": [],
+    "timezones": [
+      "Atlantic/Faroe"
+    ],
     "wikiTitle": "Faroe Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Faroe_Islands",
     "sources": [
@@ -4145,7 +4275,11 @@
       "lat": 6.91666666,
       "lon": 158.25
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Chuuk",
+      "Pacific/Pohnpei",
+      "Pacific/Kosrae"
+    ],
     "wikiTitle": "Micronesia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Micronesia",
     "sources": [
@@ -4195,7 +4329,9 @@
       "lat": -1,
       "lon": 11.75
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Libreville"
+    ],
     "wikiTitle": "Gabon",
     "wikiUrl": "https://en.wikipedia.org/wiki/Gabon",
     "sources": [
@@ -4300,7 +4436,9 @@
       "lat": 42,
       "lon": 43.5
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Tbilisi"
+    ],
     "wikiTitle": "Georgia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Georgia",
     "sources": [
@@ -4357,7 +4495,9 @@
       "lat": 49.46666666,
       "lon": -2.58333333
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Guernsey"
+    ],
     "wikiTitle": "Guernsey",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guernsey",
     "sources": [
@@ -4457,7 +4597,9 @@
       "lat": 36.13333333,
       "lon": -5.35
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Gibraltar"
+    ],
     "wikiTitle": "Gibraltar",
     "wikiUrl": "https://en.wikipedia.org/wiki/Gibraltar",
     "sources": [
@@ -4507,7 +4649,9 @@
       "lat": 11,
       "lon": -10
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Conakry"
+    ],
     "wikiTitle": "Guinea",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guinea",
     "sources": [
@@ -4556,7 +4700,9 @@
       "lat": 16.25,
       "lon": -61.583333
     },
-    "timezones": [],
+    "timezones": [
+      "America/Guadeloupe"
+    ],
     "wikiTitle": "Guadeloupe",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guadeloupe",
     "sources": [
@@ -4605,7 +4751,9 @@
       "lat": 13.46666666,
       "lon": -16.56666666
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Banjul"
+    ],
     "wikiTitle": "Gambia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Gambia",
     "sources": [
@@ -4656,7 +4804,9 @@
       "lat": 12,
       "lon": -15
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Bissau"
+    ],
     "wikiTitle": "Guinea-Bissau",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guinea-Bissau",
     "sources": [
@@ -4710,7 +4860,9 @@
       "lat": 2,
       "lon": 10
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Malabo"
+    ],
     "wikiTitle": "Equatorial Guinea",
     "wikiUrl": "https://en.wikipedia.org/wiki/Equatorial_Guinea",
     "sources": [
@@ -4815,7 +4967,9 @@
       "lat": 12.11666666,
       "lon": -61.66666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/Grenada"
+    ],
     "wikiTitle": "Grenada",
     "wikiUrl": "https://en.wikipedia.org/wiki/Grenada",
     "sources": [
@@ -4864,7 +5018,12 @@
       "lat": 72,
       "lon": -40
     },
-    "timezones": [],
+    "timezones": [
+      "America/Nuuk",
+      "America/Danmarkshavn",
+      "America/Scoresbysund",
+      "America/Thule"
+    ],
     "wikiTitle": "Greenland",
     "wikiUrl": "https://en.wikipedia.org/wiki/Greenland",
     "sources": [
@@ -4912,7 +5071,9 @@
       "lat": 15.5,
       "lon": -90.25
     },
-    "timezones": [],
+    "timezones": [
+      "America/Guatemala"
+    ],
     "wikiTitle": "Guatemala",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guatemala",
     "sources": [
@@ -4962,7 +5123,9 @@
       "lat": 4,
       "lon": -53
     },
-    "timezones": [],
+    "timezones": [
+      "America/Cayenne"
+    ],
     "wikiTitle": "French Guiana",
     "wikiUrl": "https://en.wikipedia.org/wiki/French_Guiana",
     "sources": [
@@ -5013,7 +5176,9 @@
       "lat": 13.46666666,
       "lon": 144.78333333
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Guam"
+    ],
     "wikiTitle": "Guam",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guam",
     "sources": [
@@ -5062,7 +5227,9 @@
       "lat": 5,
       "lon": -59
     },
-    "timezones": [],
+    "timezones": [
+      "America/Guyana"
+    ],
     "wikiTitle": "Guyana",
     "wikiUrl": "https://en.wikipedia.org/wiki/Guyana",
     "sources": [
@@ -5111,7 +5278,9 @@
       "lat": 22.267,
       "lon": 114.188
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Hong_Kong"
+    ],
     "wikiTitle": "Hong Kong",
     "wikiUrl": "https://en.wikipedia.org/wiki/Hong_Kong",
     "sources": [
@@ -5152,7 +5321,9 @@
       "lat": -53.1,
       "lon": 72.51666666
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Kerguelen"
+    ],
     "wikiTitle": "Heard Island and McDonald Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Heard_Island_and_McDonald_Islands",
     "sources": [
@@ -5202,7 +5373,9 @@
       "lat": 15,
       "lon": -86.5
     },
-    "timezones": [],
+    "timezones": [
+      "America/Tegucigalpa"
+    ],
     "wikiTitle": "Honduras",
     "wikiUrl": "https://en.wikipedia.org/wiki/Honduras",
     "sources": [
@@ -5253,7 +5426,9 @@
       "lat": 45.16666666,
       "lon": 15.5
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Zagreb"
+    ],
     "wikiTitle": "Croatia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Croatia",
     "sources": [
@@ -5305,7 +5480,9 @@
       "lat": 19,
       "lon": -72.41666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/Port-au-Prince"
+    ],
     "wikiTitle": "Haiti",
     "wikiUrl": "https://en.wikipedia.org/wiki/Haiti",
     "sources": [
@@ -5353,7 +5530,9 @@
       "lat": 47,
       "lon": 20
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Budapest"
+    ],
     "wikiTitle": "Hungary",
     "wikiUrl": "https://en.wikipedia.org/wiki/Hungary",
     "sources": [
@@ -5408,7 +5587,8 @@
     "timezones": [
       "Asia/Jakarta",
       "Asia/Makassar",
-      "Asia/Jayapura"
+      "Asia/Jayapura",
+      "Asia/Pontianak"
     ],
     "wikiTitle": "Indonesia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Indonesia",
@@ -5466,7 +5646,9 @@
       "lat": 54.25,
       "lon": -4.5
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Isle_of_Man"
+    ],
     "wikiTitle": "Isle of Man",
     "wikiUrl": "https://en.wikipedia.org/wiki/Isle_of_Man",
     "sources": [
@@ -5575,7 +5757,9 @@
       "lat": -6,
       "lon": 71.5
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Chagos"
+    ],
     "wikiTitle": "British Indian Ocean Territory",
     "wikiUrl": "https://en.wikipedia.org/wiki/British_Indian_Ocean_Territory",
     "sources": [
@@ -5961,7 +6145,9 @@
       "lat": 18.25,
       "lon": -77.5
     },
-    "timezones": [],
+    "timezones": [
+      "America/Jamaica"
+    ],
     "wikiTitle": "Jamaica",
     "wikiUrl": "https://en.wikipedia.org/wiki/Jamaica",
     "sources": [
@@ -6019,7 +6205,9 @@
       "lat": 49.25,
       "lon": -2.16666666
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Jersey"
+    ],
     "wikiTitle": "Jersey",
     "wikiUrl": "https://en.wikipedia.org/wiki/Jersey",
     "sources": [
@@ -6069,7 +6257,9 @@
       "lat": 31,
       "lon": 36
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Amman"
+    ],
     "wikiTitle": "Jordan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Jordan",
     "sources": [
@@ -6185,7 +6375,11 @@
     "timezones": [
       "Asia/Almaty",
       "Asia/Aqtau",
-      "Asia/Aqtobe"
+      "Asia/Aqtobe",
+      "Asia/Atyrau",
+      "Asia/Oral",
+      "Asia/Qostanay",
+      "Asia/Qyzylorda"
     ],
     "wikiTitle": "Kazakhstan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Kazakhstan",
@@ -6294,7 +6488,9 @@
       "lat": 41,
       "lon": 75
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Bishkek"
+    ],
     "wikiTitle": "Kyrgyzstan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Kyrgyzstan",
     "sources": [
@@ -6348,7 +6544,9 @@
       "lat": 13,
       "lon": 105
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Phnom_Penh"
+    ],
     "wikiTitle": "Cambodia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Cambodia",
     "sources": [
@@ -6408,7 +6606,7 @@
     },
     "timezones": [
       "Pacific/Tarawa",
-      "Pacific/Enderbury",
+      "Pacific/Kanton",
       "Pacific/Kiritimati"
     ],
     "wikiTitle": "Kiribati",
@@ -6459,7 +6657,9 @@
       "lat": 17.33333333,
       "lon": -62.75
     },
-    "timezones": [],
+    "timezones": [
+      "America/St_Kitts"
+    ],
     "wikiTitle": "Saint Kitts and Nevis",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis",
     "sources": [
@@ -6568,7 +6768,9 @@
       "lat": 42.666667,
       "lon": 21.166667
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Belgrade"
+    ],
     "wikiTitle": "Kosovo",
     "wikiUrl": "https://en.wikipedia.org/wiki/Kosovo",
     "sources": [
@@ -6618,7 +6820,9 @@
       "lat": 29.5,
       "lon": 45.75
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Kuwait"
+    ],
     "wikiTitle": "Kuwait",
     "wikiUrl": "https://en.wikipedia.org/wiki/Kuwait",
     "sources": [
@@ -6669,7 +6873,9 @@
       "lat": 18,
       "lon": 105
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Vientiane"
+    ],
     "wikiTitle": "Laos",
     "wikiUrl": "https://en.wikipedia.org/wiki/Laos",
     "sources": [
@@ -6720,7 +6926,9 @@
       "lat": 33.83333333,
       "lon": 35.83333333
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Beirut"
+    ],
     "wikiTitle": "Lebanon",
     "wikiUrl": "https://en.wikipedia.org/wiki/Lebanon",
     "sources": [
@@ -6769,7 +6977,9 @@
       "lat": 6.5,
       "lon": -9.5
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Monrovia"
+    ],
     "wikiTitle": "Liberia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Liberia",
     "sources": [
@@ -6819,7 +7029,9 @@
       "lat": 25,
       "lon": 17
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Tripoli"
+    ],
     "wikiTitle": "Libya",
     "wikiUrl": "https://en.wikipedia.org/wiki/Libya",
     "sources": [
@@ -6867,7 +7079,9 @@
       "lat": 13.88333333,
       "lon": -60.96666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/St_Lucia"
+    ],
     "wikiTitle": "Saint Lucia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Lucia",
     "sources": [
@@ -6917,7 +7131,9 @@
       "lat": 47.26666666,
       "lon": 9.53333333
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Vaduz"
+    ],
     "wikiTitle": "Liechtenstein",
     "wikiUrl": "https://en.wikipedia.org/wiki/Liechtenstein",
     "sources": [
@@ -7029,7 +7245,9 @@
       "lat": -29.5,
       "lon": 28.5
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Maseru"
+    ],
     "wikiTitle": "Lesotho",
     "wikiUrl": "https://en.wikipedia.org/wiki/Lesotho",
     "sources": [
@@ -7079,7 +7297,9 @@
       "lat": 56,
       "lon": 24
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Vilnius"
+    ],
     "wikiTitle": "Lithuania",
     "wikiUrl": "https://en.wikipedia.org/wiki/Lithuania",
     "sources": [
@@ -7133,7 +7353,9 @@
       "lat": 49.75,
       "lon": 6.16666666
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Luxembourg"
+    ],
     "wikiTitle": "Luxembourg",
     "wikiUrl": "https://en.wikipedia.org/wiki/Luxembourg",
     "sources": [
@@ -7183,7 +7405,9 @@
       "lat": 57,
       "lon": 25
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Riga"
+    ],
     "wikiTitle": "Latvia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Latvia",
     "sources": [
@@ -7237,7 +7461,9 @@
       "lat": 22.16666666,
       "lon": 113.55
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Macau"
+    ],
     "wikiTitle": "Macau",
     "wikiUrl": "https://en.wikipedia.org/wiki/Macau",
     "sources": [
@@ -7288,7 +7514,9 @@
       "lat": 18.08333333,
       "lon": -63.95
     },
-    "timezones": [],
+    "timezones": [
+      "America/Marigot"
+    ],
     "wikiTitle": "Saint Martin",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Martin",
     "sources": [
@@ -7395,7 +7623,9 @@
       "lat": 43.73333333,
       "lon": 7.4
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Monaco"
+    ],
     "wikiTitle": "Monaco",
     "wikiUrl": "https://en.wikipedia.org/wiki/Monaco",
     "sources": [
@@ -7446,7 +7676,9 @@
       "lat": 47,
       "lon": 29
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Chisinau"
+    ],
     "wikiTitle": "Moldova",
     "wikiUrl": "https://en.wikipedia.org/wiki/Moldova",
     "sources": [
@@ -7615,8 +7847,13 @@
     },
     "timezones": [
       "America/Mexico_City",
+      "America/Cancun",
+      "America/Merida",
+      "America/Monterrey",
+      "America/Chihuahua",
       "America/Hermosillo",
-      "America/Tijuana"
+      "America/Tijuana",
+      "America/Mazatlan"
     ],
     "wikiTitle": "Mexico",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mexico",
@@ -7668,7 +7905,10 @@
       "lat": 9,
       "lon": 168
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Majuro",
+      "Pacific/Kwajalein"
+    ],
     "wikiTitle": "Marshall Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Marshall_Islands",
     "sources": [
@@ -7721,7 +7961,9 @@
       "lat": 41.83333333,
       "lon": 22
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Skopje"
+    ],
     "wikiTitle": "North Macedonia",
     "wikiUrl": "https://en.wikipedia.org/wiki/North_Macedonia",
     "sources": [
@@ -7771,7 +8013,9 @@
       "lat": 17,
       "lon": -4
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Bamako"
+    ],
     "wikiTitle": "Mali",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mali",
     "sources": [
@@ -7822,7 +8066,9 @@
       "lat": 35.83333333,
       "lon": 14.58333333
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Malta"
+    ],
     "wikiTitle": "Malta",
     "wikiUrl": "https://en.wikipedia.org/wiki/Malta",
     "sources": [
@@ -7873,7 +8119,9 @@
       "lat": 22,
       "lon": 98
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Yangon"
+    ],
     "wikiTitle": "Myanmar",
     "wikiUrl": "https://en.wikipedia.org/wiki/Myanmar",
     "sources": [
@@ -7922,7 +8170,9 @@
       "lat": 42.5,
       "lon": 19.3
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Podgorica"
+    ],
     "wikiTitle": "Montenegro",
     "wikiUrl": "https://en.wikipedia.org/wiki/Montenegro",
     "sources": [
@@ -7970,7 +8220,11 @@
       "lat": 46,
       "lon": 105
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Ulaanbaatar",
+      "Asia/Hovd",
+      "Asia/Choibalsan"
+    ],
     "wikiTitle": "Mongolia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mongolia",
     "sources": [
@@ -8022,7 +8276,9 @@
       "lat": 15.2,
       "lon": 145.75
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Saipan"
+    ],
     "wikiTitle": "Northern Mariana Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Northern_Mariana_Islands",
     "sources": [
@@ -8072,7 +8328,9 @@
       "lat": -18.25,
       "lon": 35
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Maputo"
+    ],
     "wikiTitle": "Mozambique",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mozambique",
     "sources": [
@@ -8122,7 +8380,9 @@
       "lat": 20,
       "lon": -12
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Nouakchott"
+    ],
     "wikiTitle": "Mauritania",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mauritania",
     "sources": [
@@ -8170,7 +8430,9 @@
       "lat": 16.75,
       "lon": -62.2
     },
-    "timezones": [],
+    "timezones": [
+      "America/Montserrat"
+    ],
     "wikiTitle": "Montserrat",
     "wikiUrl": "https://en.wikipedia.org/wiki/Montserrat",
     "sources": [
@@ -8218,7 +8480,9 @@
       "lat": 14.666667,
       "lon": -61
     },
-    "timezones": [],
+    "timezones": [
+      "America/Martinique"
+    ],
     "wikiTitle": "Martinique",
     "wikiUrl": "https://en.wikipedia.org/wiki/Martinique",
     "sources": [
@@ -8270,7 +8534,9 @@
       "lat": -20.28333333,
       "lon": 57.55
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Mauritius"
+    ],
     "wikiTitle": "Mauritius",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mauritius",
     "sources": [
@@ -8320,7 +8586,9 @@
       "lat": -13.5,
       "lon": 34
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Blantyre"
+    ],
     "wikiTitle": "Malawi",
     "wikiUrl": "https://en.wikipedia.org/wiki/Malawi",
     "sources": [
@@ -8372,7 +8640,8 @@
       "lon": 112.5
     },
     "timezones": [
-      "Asia/Kuala_Lumpur"
+      "Asia/Kuala_Lumpur",
+      "Asia/Kuching"
     ],
     "wikiTitle": "Malaysia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Malaysia",
@@ -8423,7 +8692,9 @@
       "lat": -12.83333333,
       "lon": 45.16666666
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Mayotte"
+    ],
     "wikiTitle": "Mayotte",
     "wikiUrl": "https://en.wikipedia.org/wiki/Mayotte",
     "sources": [
@@ -8486,7 +8757,9 @@
       "lat": -22,
       "lon": 17
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Windhoek"
+    ],
     "wikiTitle": "Namibia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Namibia",
     "sources": [
@@ -8534,7 +8807,9 @@
       "lat": -21.5,
       "lon": 165.5
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Noumea"
+    ],
     "wikiTitle": "New Caledonia",
     "wikiUrl": "https://en.wikipedia.org/wiki/New_Caledonia",
     "sources": [
@@ -8583,7 +8858,9 @@
       "lat": 16,
       "lon": 8
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Niamey"
+    ],
     "wikiTitle": "Niger",
     "wikiUrl": "https://en.wikipedia.org/wiki/Niger",
     "sources": [
@@ -8634,7 +8911,9 @@
       "lat": -29.03333333,
       "lon": 167.95
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Norfolk"
+    ],
     "wikiTitle": "Norfolk Island",
     "wikiUrl": "https://en.wikipedia.org/wiki/Norfolk_Island",
     "sources": [
@@ -8739,7 +9018,9 @@
       "lat": 13,
       "lon": -85
     },
-    "timezones": [],
+    "timezones": [
+      "America/Managua"
+    ],
     "wikiTitle": "Nicaragua",
     "wikiUrl": "https://en.wikipedia.org/wiki/Nicaragua",
     "sources": [
@@ -8788,7 +9069,9 @@
       "lat": -19.03333333,
       "lon": -169.86666666
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Niue"
+    ],
     "wikiTitle": "Niue",
     "wikiUrl": "https://en.wikipedia.org/wiki/Niue",
     "sources": [
@@ -8952,7 +9235,9 @@
       "lat": 28,
       "lon": 84
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Kathmandu"
+    ],
     "wikiTitle": "Nepal",
     "wikiUrl": "https://en.wikipedia.org/wiki/Nepal",
     "sources": [
@@ -9005,7 +9290,9 @@
       "lat": -0.53333333,
       "lon": 166.91666666
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Nauru"
+    ],
     "wikiTitle": "Nauru",
     "wikiUrl": "https://en.wikipedia.org/wiki/Nauru",
     "sources": [
@@ -9111,7 +9398,9 @@
       "lat": 21,
       "lon": 57
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Muscat"
+    ],
     "wikiTitle": "Oman",
     "wikiUrl": "https://en.wikipedia.org/wiki/Oman",
     "sources": [
@@ -9223,7 +9512,9 @@
       "lat": 9,
       "lon": -80
     },
-    "timezones": [],
+    "timezones": [
+      "America/Panama"
+    ],
     "wikiTitle": "Panama",
     "wikiUrl": "https://en.wikipedia.org/wiki/Panama",
     "sources": [
@@ -9273,7 +9564,9 @@
       "lat": -25.06666666,
       "lon": -130.1
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Pitcairn"
+    ],
     "wikiTitle": "Pitcairn Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Pitcairn_Islands",
     "sources": [
@@ -9437,7 +9730,9 @@
       "lat": 7.5,
       "lon": 134.5
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Palau"
+    ],
     "wikiTitle": "Palau",
     "wikiUrl": "https://en.wikipedia.org/wiki/Palau",
     "sources": [
@@ -9601,7 +9896,9 @@
       "lat": 18.25,
       "lon": -66.5
     },
-    "timezones": [],
+    "timezones": [
+      "America/Puerto_Rico"
+    ],
     "wikiTitle": "Puerto Rico",
     "wikiUrl": "https://en.wikipedia.org/wiki/Puerto_Rico",
     "sources": [
@@ -9656,7 +9953,9 @@
       "lat": 40,
       "lon": 127
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Pyongyang"
+    ],
     "wikiTitle": "North Korea",
     "wikiUrl": "https://en.wikipedia.org/wiki/North_Korea",
     "sources": [
@@ -9711,7 +10010,8 @@
     },
     "timezones": [
       "Europe/Lisbon",
-      "Atlantic/Azores"
+      "Atlantic/Azores",
+      "Atlantic/Madeira"
     ],
     "wikiTitle": "Portugal",
     "wikiUrl": "https://en.wikipedia.org/wiki/Portugal",
@@ -9764,7 +10064,9 @@
       "lat": -23,
       "lon": -58
     },
-    "timezones": [],
+    "timezones": [
+      "America/Asuncion"
+    ],
     "wikiTitle": "Paraguay",
     "wikiUrl": "https://en.wikipedia.org/wiki/Paraguay",
     "sources": [
@@ -9825,7 +10127,10 @@
       "lat": 31.9,
       "lon": 35.2
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Gaza",
+      "Asia/Hebron"
+    ],
     "wikiTitle": "Palestine",
     "wikiUrl": "https://en.wikipedia.org/wiki/Palestine",
     "sources": [
@@ -9875,7 +10180,11 @@
       "lat": -15,
       "lon": -140
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Tahiti",
+      "Pacific/Marquesas",
+      "Pacific/Gambier"
+    ],
     "wikiTitle": "French Polynesia",
     "wikiUrl": "https://en.wikipedia.org/wiki/French_Polynesia",
     "sources": [
@@ -9925,7 +10234,9 @@
       "lat": 25.5,
       "lon": 51.25
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Qatar"
+    ],
     "wikiTitle": "Qatar",
     "wikiUrl": "https://en.wikipedia.org/wiki/Qatar",
     "sources": [
@@ -9974,7 +10285,9 @@
       "lat": -21.15,
       "lon": 55.5
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Reunion"
+    ],
     "wikiTitle": "Réunion",
     "wikiUrl": "https://en.wikipedia.org/wiki/R%C3%A9union",
     "sources": [
@@ -10025,7 +10338,9 @@
       "lat": 46,
       "lon": 25
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Bucharest"
+    ],
     "wikiTitle": "Romania",
     "wikiUrl": "https://en.wikipedia.org/wiki/Romania",
     "sources": [
@@ -10080,13 +10395,19 @@
     },
     "timezones": [
       "Europe/Moscow",
+      "Europe/Kaliningrad",
+      "Europe/Samara",
       "Asia/Yekaterinburg",
       "Asia/Omsk",
       "Asia/Novosibirsk",
+      "Asia/Krasnoyarsk",
       "Asia/Irkutsk",
       "Asia/Yakutsk",
       "Asia/Vladivostok",
-      "Asia/Kamchatka"
+      "Asia/Magadan",
+      "Asia/Sakhalin",
+      "Asia/Kamchatka",
+      "Asia/Anadyr"
     ],
     "wikiTitle": "Russia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Russia",
@@ -10140,7 +10461,9 @@
       "lat": -2,
       "lon": 30
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Kigali"
+    ],
     "wikiTitle": "Rwanda",
     "wikiUrl": "https://en.wikipedia.org/wiki/Rwanda",
     "sources": [
@@ -10302,7 +10625,9 @@
       "lat": 14,
       "lon": -14
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Dakar"
+    ],
     "wikiTitle": "Senegal",
     "wikiUrl": "https://en.wikipedia.org/wiki/Senegal",
     "sources": [
@@ -10408,7 +10733,9 @@
       "lat": -54.5,
       "lon": -37
     },
-    "timezones": [],
+    "timezones": [
+      "Atlantic/South_Georgia"
+    ],
     "wikiTitle": "South Georgia",
     "wikiUrl": "https://en.wikipedia.org/wiki/South_Georgia",
     "sources": [
@@ -10457,7 +10784,9 @@
       "lat": 78,
       "lon": 20
     },
-    "timezones": [],
+    "timezones": [
+      "Arctic/Longyearbyen"
+    ],
     "wikiTitle": "Svalbard and Jan Mayen",
     "wikiUrl": "https://en.wikipedia.org/wiki/Svalbard_and_Jan_Mayen",
     "sources": [
@@ -10505,7 +10834,9 @@
       "lat": -8,
       "lon": 159
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Guadalcanal"
+    ],
     "wikiTitle": "Solomon Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Solomon_Islands",
     "sources": [
@@ -10554,7 +10885,9 @@
       "lat": 8.5,
       "lon": -11.5
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Freetown"
+    ],
     "wikiTitle": "Sierra Leone",
     "wikiUrl": "https://en.wikipedia.org/wiki/Sierra_Leone",
     "sources": [
@@ -10604,7 +10937,9 @@
       "lat": 13.83333333,
       "lon": -88.91666666
     },
-    "timezones": [],
+    "timezones": [
+      "America/El_Salvador"
+    ],
     "wikiTitle": "El Salvador",
     "wikiUrl": "https://en.wikipedia.org/wiki/El_Salvador",
     "sources": [
@@ -10654,7 +10989,9 @@
       "lat": 43.76666666,
       "lon": 12.41666666
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/San_Marino"
+    ],
     "wikiTitle": "San Marino",
     "wikiUrl": "https://en.wikipedia.org/wiki/San_Marino",
     "sources": [
@@ -10707,7 +11044,9 @@
       "lat": 10,
       "lon": 49
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Mogadishu"
+    ],
     "wikiTitle": "Somalia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Somalia",
     "sources": [
@@ -10756,7 +11095,9 @@
       "lat": 46.83333333,
       "lon": -56.33333333
     },
-    "timezones": [],
+    "timezones": [
+      "America/Miquelon"
+    ],
     "wikiTitle": "Saint Pierre and Miquelon",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Pierre_and_Miquelon",
     "sources": [
@@ -10809,7 +11150,9 @@
       "lat": 44,
       "lon": 21
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Belgrade"
+    ],
     "wikiTitle": "Serbia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Serbia",
     "sources": [
@@ -10857,7 +11200,9 @@
       "lat": 7,
       "lon": 30
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Juba"
+    ],
     "wikiTitle": "South Sudan",
     "wikiUrl": "https://en.wikipedia.org/wiki/South_Sudan",
     "sources": [
@@ -10908,7 +11253,9 @@
       "lat": 1,
       "lon": 7
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Sao_Tome"
+    ],
     "wikiTitle": "São Tomé and Príncipe",
     "wikiUrl": "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe",
     "sources": [
@@ -10960,7 +11307,9 @@
       "lat": 4,
       "lon": -56
     },
-    "timezones": [],
+    "timezones": [
+      "America/Paramaribo"
+    ],
     "wikiTitle": "Suriname",
     "wikiUrl": "https://en.wikipedia.org/wiki/Suriname",
     "sources": [
@@ -11010,7 +11359,9 @@
       "lat": 48.66666666,
       "lon": 19.5
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Bratislava"
+    ],
     "wikiTitle": "Slovakia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Slovakia",
     "sources": [
@@ -11060,7 +11411,9 @@
       "lat": 46.11666666,
       "lon": 14.81666666
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Ljubljana"
+    ],
     "wikiTitle": "Slovenia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Slovenia",
     "sources": [
@@ -11175,7 +11528,9 @@
       "lat": -26.5,
       "lon": 31.5
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Mbabane"
+    ],
     "wikiTitle": "Eswatini",
     "wikiUrl": "https://en.wikipedia.org/wiki/Eswatini",
     "sources": [
@@ -11226,7 +11581,9 @@
       "lat": 18.033333,
       "lon": -63.05
     },
-    "timezones": [],
+    "timezones": [
+      "America/Lower_Princes"
+    ],
     "wikiTitle": "Sint Maarten",
     "wikiUrl": "https://en.wikipedia.org/wiki/Sint_Maarten",
     "sources": [
@@ -11279,7 +11636,9 @@
       "lat": -4.58333333,
       "lon": 55.66666666
     },
-    "timezones": [],
+    "timezones": [
+      "Indian/Mahe"
+    ],
     "wikiTitle": "Seychelles",
     "wikiUrl": "https://en.wikipedia.org/wiki/Seychelles",
     "sources": [
@@ -11329,7 +11688,9 @@
       "lat": 35,
       "lon": 38
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Damascus"
+    ],
     "wikiTitle": "Syria",
     "wikiUrl": "https://en.wikipedia.org/wiki/Syria",
     "sources": [
@@ -11377,7 +11738,9 @@
       "lat": 21.75,
       "lon": -71.58333333
     },
-    "timezones": [],
+    "timezones": [
+      "America/Grand_Turk"
+    ],
     "wikiTitle": "Turks and Caicos Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands",
     "sources": [
@@ -11429,7 +11792,9 @@
       "lat": 15,
       "lon": 19
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Ndjamena"
+    ],
     "wikiTitle": "Chad",
     "wikiUrl": "https://en.wikipedia.org/wiki/Chad",
     "sources": [
@@ -11480,7 +11845,9 @@
       "lat": 8,
       "lon": 1.16666666
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Lome"
+    ],
     "wikiTitle": "Togo",
     "wikiUrl": "https://en.wikipedia.org/wiki/Togo",
     "sources": [
@@ -11592,7 +11959,9 @@
       "lat": 39,
       "lon": 71
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Dushanbe"
+    ],
     "wikiTitle": "Tajikistan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Tajikistan",
     "sources": [
@@ -11642,7 +12011,9 @@
       "lat": -9,
       "lon": -172
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Fakaofo"
+    ],
     "wikiTitle": "Tokelau",
     "wikiUrl": "https://en.wikipedia.org/wiki/Tokelau",
     "sources": [
@@ -11691,7 +12062,9 @@
       "lat": 40,
       "lon": 60
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Ashgabat"
+    ],
     "wikiTitle": "Turkmenistan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Turkmenistan",
     "sources": [
@@ -11747,7 +12120,9 @@
       "lat": -8.83333333,
       "lon": 125.91666666
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Dili"
+    ],
     "wikiTitle": "Timor-Leste",
     "wikiUrl": "https://en.wikipedia.org/wiki/Timor-Leste",
     "sources": [
@@ -11796,7 +12171,9 @@
       "lat": -20,
       "lon": -175
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Tongatapu"
+    ],
     "wikiTitle": "Tonga",
     "wikiUrl": "https://en.wikipedia.org/wiki/Tonga",
     "sources": [
@@ -11845,7 +12222,9 @@
       "lat": 11,
       "lon": -61
     },
-    "timezones": [],
+    "timezones": [
+      "America/Port_of_Spain"
+    ],
     "wikiTitle": "Trinidad and Tobago",
     "wikiUrl": "https://en.wikipedia.org/wiki/Trinidad_and_Tobago",
     "sources": [
@@ -11895,7 +12274,9 @@
       "lat": 34,
       "lon": 9
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Tunis"
+    ],
     "wikiTitle": "Tunisia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Tunisia",
     "sources": [
@@ -12062,7 +12443,9 @@
       "lat": 23.5,
       "lon": 121
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Taipei"
+    ],
     "wikiTitle": "Taiwan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Taiwan",
     "sources": [
@@ -12114,7 +12497,9 @@
       "lat": -6,
       "lon": 35
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Dar_es_Salaam"
+    ],
     "wikiTitle": "Tanzania",
     "wikiUrl": "https://en.wikipedia.org/wiki/Tanzania",
     "sources": [
@@ -12165,7 +12550,9 @@
       "lat": 1,
       "lon": 32
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Kampala"
+    ],
     "wikiTitle": "Uganda",
     "wikiUrl": "https://en.wikipedia.org/wiki/Uganda",
     "sources": [
@@ -12267,7 +12654,10 @@
       "lat": 19.3,
       "lon": 166.633333
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Wake",
+      "Pacific/Midway"
+    ],
     "wikiTitle": "United States Minor Outlying Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/United_States_Minor_Outlying_Islands",
     "sources": [
@@ -12317,7 +12707,9 @@
       "lat": -33,
       "lon": -56
     },
-    "timezones": [],
+    "timezones": [
+      "America/Montevideo"
+    ],
     "wikiTitle": "Uruguay",
     "wikiUrl": "https://en.wikipedia.org/wiki/Uruguay",
     "sources": [
@@ -12376,7 +12768,11 @@
       "America/Denver",
       "America/Los_Angeles",
       "America/Anchorage",
-      "Pacific/Honolulu"
+      "Pacific/Honolulu",
+      "America/Phoenix",
+      "America/Boise",
+      "America/Juneau",
+      "America/Adak"
     ],
     "wikiTitle": "United States",
     "wikiUrl": "https://en.wikipedia.org/wiki/United_States",
@@ -12429,7 +12825,10 @@
       "lat": 41,
       "lon": 64
     },
-    "timezones": [],
+    "timezones": [
+      "Asia/Tashkent",
+      "Asia/Samarkand"
+    ],
     "wikiTitle": "Uzbekistan",
     "wikiUrl": "https://en.wikipedia.org/wiki/Uzbekistan",
     "sources": [
@@ -12482,7 +12881,9 @@
       "lat": 41.9,
       "lon": 12.45
     },
-    "timezones": [],
+    "timezones": [
+      "Europe/Vatican"
+    ],
     "wikiTitle": "Vatican City",
     "wikiUrl": "https://en.wikipedia.org/wiki/Vatican_City",
     "sources": [
@@ -12530,7 +12931,9 @@
       "lat": 13.25,
       "lon": -61.2
     },
-    "timezones": [],
+    "timezones": [
+      "America/St_Vincent"
+    ],
     "wikiTitle": "Saint Vincent and the Grenadines",
     "wikiUrl": "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines",
     "sources": [
@@ -12581,7 +12984,9 @@
       "lat": 8,
       "lon": -66
     },
-    "timezones": [],
+    "timezones": [
+      "America/Caracas"
+    ],
     "wikiTitle": "Venezuela",
     "wikiUrl": "https://en.wikipedia.org/wiki/Venezuela",
     "sources": [
@@ -12630,7 +13035,9 @@
       "lat": 18.431383,
       "lon": -64.62305
     },
-    "timezones": [],
+    "timezones": [
+      "America/Tortola"
+    ],
     "wikiTitle": "British Virgin Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/British_Virgin_Islands",
     "sources": [
@@ -12679,7 +13086,9 @@
       "lat": 18.35,
       "lon": -64.933333
     },
-    "timezones": [],
+    "timezones": [
+      "America/St_Thomas"
+    ],
     "wikiTitle": "United States Virgin Islands",
     "wikiUrl": "https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
     "sources": [
@@ -12788,7 +13197,9 @@
       "lat": -16,
       "lon": 167
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Efate"
+    ],
     "wikiTitle": "Vanuatu",
     "wikiUrl": "https://en.wikipedia.org/wiki/Vanuatu",
     "sources": [
@@ -12838,7 +13249,9 @@
       "lat": -13.3,
       "lon": -176.2
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Wallis"
+    ],
     "wikiTitle": "Wallis and Futuna",
     "wikiUrl": "https://en.wikipedia.org/wiki/Wallis_and_Futuna",
     "sources": [
@@ -12889,7 +13302,9 @@
       "lat": -13.58333333,
       "lon": -172.33333333
     },
-    "timezones": [],
+    "timezones": [
+      "Pacific/Apia"
+    ],
     "wikiTitle": "Samoa",
     "wikiUrl": "https://en.wikipedia.org/wiki/Samoa",
     "sources": [
@@ -13060,7 +13475,9 @@
       "lat": -15,
       "lon": 30
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Lusaka"
+    ],
     "wikiTitle": "Zambia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Zambia",
     "sources": [
@@ -13163,7 +13580,9 @@
       "lat": -20,
       "lon": 30
     },
-    "timezones": [],
+    "timezones": [
+      "Africa/Harare"
+    ],
     "wikiTitle": "Zimbabwe",
     "wikiUrl": "https://en.wikipedia.org/wiki/Zimbabwe",
     "sources": [

@@ -1,7 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import type { CountryRecord, IndicatorValue } from "@/types/country";
+import {
+  useLiveLocalTime,
+  getCountryTimezones,
+  formatTimezoneCity,
+} from "@/lib/timezone-service";
 
 interface CountryQuickStatsProps {
   country: CountryRecord;
@@ -12,6 +17,14 @@ export default function CountryQuickStats({
   country,
   indicators = {},
 }: CountryQuickStatsProps) {
+  const zones =
+    country.timezones && country.timezones.length > 0
+      ? country.timezones
+      : getCountryTimezones(country.code);
+
+  const [activeTz, setActiveTz] = useState<string>(zones[0] || "UTC");
+  const liveTime = useLiveLocalTime(activeTz);
+
   // Format numbers cleanly
   const formatNumber = (num?: number) => {
     if (num === undefined || num === null) return null;
@@ -104,6 +117,46 @@ export default function CountryQuickStats({
       year: null,
       isAvailable: country.languages?.length > 0,
     },
+    {
+      label: "Local Time & Time Zone",
+      value: liveTime.isMounted ? `${liveTime.time24} ${liveTime.timeZoneAbbr}` : "Loading...",
+      unit: `${activeTz} (${liveTime.utcOffset})`,
+      source: "IANA tzdb",
+      year: null,
+      isAvailable: true,
+      customNode: (
+        <div className="flex flex-col gap-1.5 mt-1">
+          <div className="flex items-center justify-between">
+            <span className="text-lg font-bold text-[#55D6E8] tracking-tight font-mono flex items-center gap-1.5">
+              <span>{liveTime.isMounted && (liveTime.isDaytime ? "☀️" : "🌙")}</span>
+              <span>{liveTime.isMounted ? liveTime.timeWithSeconds : "--:--:--"}</span>
+              <span className="text-xs text-[#94A3B8]">{liveTime.timeZoneAbbr}</span>
+            </span>
+          </div>
+          <div className="text-[11px] font-mono text-[#94A3B8] flex items-center justify-between">
+            <span>{liveTime.utcOffset}</span>
+            <span>{liveTime.relativeDiffString}</span>
+          </div>
+          {zones.length > 1 && (
+            <div className="flex items-center gap-1 overflow-x-auto pb-1 mt-0.5">
+              {zones.slice(0, 5).map((z) => (
+                <button
+                  key={z}
+                  onClick={() => setActiveTz(z)}
+                  className={`text-[9px] px-1.5 py-0.5 rounded font-mono transition-all shrink-0 ${
+                    activeTz === z
+                      ? "bg-[#55D6E8] text-[#070B14] font-bold"
+                      : "bg-[#152236] text-[#94A3B8] hover:text-[#E8EEF7]"
+                  }`}
+                >
+                  {formatTimezoneCity(z)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ),
+    },
   ];
 
   return (
@@ -117,29 +170,33 @@ export default function CountryQuickStats({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-3">
         {cards.map((card, idx) => (
           <div
             key={idx}
-            className="ws-card p-4 flex flex-col justify-between min-h-[110px]"
+            className="ws-card p-4 flex flex-col justify-between min-h-[120px]"
           >
             <div>
               <div className="ws-label">{card.label}</div>
-              <div className="mt-1">
-                {card.isAvailable && card.value ? (
-                  <span className="text-lg font-semibold text-[#E8EEF7] tracking-tight">
-                    {card.value}
-                  </span>
-                ) : (
-                  <span className="text-sm italic text-[#94A3B8]/70">
-                    Data unavailable
-                  </span>
-                )}
-              </div>
+              {card.customNode ? (
+                card.customNode
+              ) : (
+                <div className="mt-1">
+                  {card.isAvailable && card.value ? (
+                    <span className="text-lg font-semibold text-[#E8EEF7] tracking-tight">
+                      {card.value}
+                    </span>
+                  ) : (
+                    <span className="text-sm italic text-[#94A3B8]/70">
+                      Data unavailable
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between mt-3 pt-2 border-t border-[var(--color-border)] text-[10px] text-[#94A3B8] font-mono">
-              <span>{card.unit}</span>
+              <span className="truncate max-w-[140px]">{card.unit}</span>
               <span>
                 {card.source}
                 {card.year ? ` '${String(card.year).slice(-2)}` : ""}

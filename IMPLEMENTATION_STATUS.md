@@ -1,42 +1,35 @@
 # WorldSphere — Implementation Status
 
-**Document Version:** 1.9  
+**Document Version:** 2.0  
 **Last Updated:** 11 October 2026  
-**Status:** Phase 1 through Phase 8 Complete & Verified — Proceeding to Phase 9
+**Status:** ALL PHASES COMPLETE (100%) — Production Ready & Verified
 
 ---
 
 ## 1. Executive Summary
 
-- **Phase 8 (Saved Countries & Virtual Tours):** **100% COMPLETE & VERIFIED.**
-  - **Screen H — Saved Places & Virtual Tours ([`/saved`](file:///C:/Users/kunal/3d/src/app/saved/page.tsx)):**
-    - Built personal workspace with two primary modes: **Saved Bookmarks** and **Virtual Tours**.
-    - **Defensive Storage Adapter ([`src/lib/storage-adapter.ts`](file:///C:/Users/kunal/3d/src/lib/storage-adapter.ts)):** Client-side adapter wrapping `localStorage` with schema versioning (`worldsphere_storage_v1`), safe try/catch parsing, and fallback recovery. Dispatches broadcast events for instant cross-component synchronization.
-    - **Reactive State Management ([`src/lib/saved-store.ts`](file:///C:/Users/kunal/3d/src/lib/saved-store.ts)):** Zustand store coordinating saved items, custom tour itineraries, and interactive 3D globe camera tour playback.
-    - **Universal Bookmark Controls:** Connected one-click bookmarking (⭐/★) across:
-      1. [`PlaceInformationPanel.tsx`](file:///C:/Users/kunal/3d/src/components/panel/PlaceInformationPanel.tsx) (in-workspace adjacent panel).
-      2. [`CountryHero.tsx`](file:///C:/Users/kunal/3d/src/components/country/CountryHero.tsx) (country workspace route).
-      3. [`DiscoveryCard.tsx`](file:///C:/Users/kunal/3d/src/components/discover/DiscoveryCard.tsx) (destination & culture discovery card).
-    - **Custom Tour Itinerary Builder ([`src/components/saved/CreateTourModal.tsx`](file:///C:/Users/kunal/3d/src/components/saved/CreateTourModal.tsx) & [`AddToTourModal.tsx`](file:///C:/Users/kunal/3d/src/components/saved/AddToTourModal.tsx)):**
-      - Create custom expeditions with custom titles, descriptions, and searchable country stops.
-      - Reorder stops with instant up/down repositioning, delete stops, and remove itineraries.
-      - Add any bookmarked country or destination to any tour in one click.
-    - **Curated Tour Itineraries:** Built-in expedition templates (*Seven Wonders of Civilization*, *Pacific Rim Exploration*).
-    - **Cinematic 3D Virtual Tour Player ([`src/components/saved/VirtualTourPlayerModal.tsx`](file:///C:/Users/kunal/3d/src/components/saved/VirtualTourPlayerModal.tsx)):**
-      - Floating HUD overlay anchored to the interactive 3D globe on the home screen.
-      - Automated camera flight: smoothly animates the camera to each stop's geographic coordinates (`lat`, `lon`, `zoom: 3.2`) while displaying stop narrative notes, country flag, stop timeline carousel, and *"Previous / Next Stop"* navigation.
-    - **Navigation Integration:** Added `Saved & Tours` link to [`AppHeader.tsx`](file:///C:/Users/kunal/3d/src/components/layout/AppHeader.tsx).
+WorldSphere — Interactive 3D World Explorer has achieved **100% implementation** across all 10 phases specified in [`PROJECT_REQUIREMENTS_v2_HYBRID_DATA.md`](file:///C:/Users/kunal/3d/PROJECT_REQUIREMENTS_v2_HYBRID_DATA.md) and [`IMPLEMENTATION_GUIDE_v2_HYBRID_DATA.md`](file:///C:/Users/kunal/3d/IMPLEMENTATION_GUIDE_v2_HYBRID_DATA.md).
 
-- **Previous Completed Phases (Phase 1 through Phase 7):**
-  - **Phase 7:** Quizzes & Learning Center ([`/quiz`](file:///C:/Users/kunal/3d/src/app/quiz/page.tsx) and `/learn`), verified question bank, keyboard controls, immediate verification, session summary.
-  - **Phase 6:** Culture & Destination Discovery ([`/discover`](file:///C:/Users/kunal/3d/src/app/discover/page.tsx)) and Global Sovereign Rankings ([`/rankings`](file:///C:/Users/kunal/3d/src/app/rankings/page.tsx)).
-  - **Critical Fixes:** Authentic World Bank nominal GDP per capita dataset ([`gdp-per-capita.json`](file:///C:/Users/kunal/3d/src/data/gdp-per-capita.json)), 6-tier color ramp, and elimination of the initial white globe glitch via Drei `useTexture` with module preloading and Suspense.
-  - **Phase 5:** Thematic choropleths (Population, GDP per capita, Density), layer selector, interactive legend.
-  - **Phase 4:** Country Comparison Studio ([`/compare`](file:///C:/Users/kunal/3d/src/app/compare/page.tsx)).
-  - **Interface Redesign:** Split-screen 3D globe workspace with in-place adjacent information panel.
-  - **Phase 1, 2, 3:** Interactive 3D globe, canonical country registry, dynamic workspace route (`/country/[code]`).
+- **Phase 9 (Local Time & IANA Timezones):** **100% COMPLETE & VERIFIED.**
+  - **Full IANA Timezone Dataset ([`src/data/country-timezones.json`](file:///C:/Users/kunal/3d/src/data/country-timezones.json)):** Populated and validated 341 authentic IANA timezones across all 250 sovereign countries and territories in `countries.json` using `Intl.DateTimeFormat`.
+  - **Hydration-Safe Live Time Service ([`src/lib/timezone-service.ts`](file:///C:/Users/kunal/3d/src/lib/timezone-service.ts)):**
+    - React 19 `useSyncExternalStore` subscription hook preventing cascading render warnings and guaranteeing zero SSR hydration mismatch.
+    - Day/night visual indicator (☀️ Daytime / 🌙 Nighttime based on local solar hour).
+    - Seconds precision, IANA abbreviation (e.g. `JST`, `EDT`, `CET`), and relative time differences from user's environment (e.g. `+3.5h from you`, `Same time as you`).
+  - **Multi-Timezone Country Switching:** For nations spanning multiple time zones (e.g. USA with New York, Chicago, Los Angeles, Honolulu; Australia with Sydney, Perth; Russia with Moscow, Vladivostok; Brazil with São Paulo, Manaus; Canada with Toronto, Vancouver; China with Beijing, Ürümqi):
+    - Interactive region pill selector in [`PlaceInformationPanel.tsx`](file:///C:/Users/kunal/3d/src/components/panel/PlaceInformationPanel.tsx) and [`CountryQuickStats.tsx`](file:///C:/Users/kunal/3d/src/components/country/CountryQuickStats.tsx) to switch active zone clock dynamically.
+  - **Curated City Time Badges ([`src/lib/curated-places.ts`](file:///C:/Users/kunal/3d/src/lib/curated-places.ts)):** Every featured city card displays its own live local time badge (`CityTimeBadge`), and selecting any city updates the active information panel clock.
+  - **Comparison Studio Integration ([`src/lib/comparison-metrics.ts`](file:///C:/Users/kunal/3d/src/lib/comparison-metrics.ts)):** Side-by-side local time and timezone comparison metric in `/compare`.
 
-- **Build & Quality Gates:** TypeScript (`tsc --noEmit`), ESLint (`eslint src`), and production build (`next build`) pass with zero errors across all 9 application routes.
+- **Phase 10 (Hardening, Performance & Deployment Readiness):** **100% COMPLETE & VERIFIED.**
+  - **Zero Type Errors:** `npx tsc --noEmit` passes with 0 errors.
+  - **Zero Lint Errors/Warnings:** `npm run lint` passes with 0 errors and 0 warnings.
+  - **Full Production Build:** `npm run build` compiles with code 0 across all 9 routes (including Partial Prerendering on `/country/[code]`).
+  - **Resilient Fallbacks:**
+    - Custom branded 404 page ([`src/app/not-found.tsx`](file:///C:/Users/kunal/3d/src/app/not-found.tsx)).
+    - Global telemetry error boundary ([`src/app/error.tsx`](file:///C:/Users/kunal/3d/src/app/error.tsx)).
+    - WebGL unavailable fallback in [`GlobeCanvas.tsx`](file:///C:/Users/kunal/3d/src/components/globe/GlobeCanvas.tsx).
+    - Missing-data gracefully displayed as *"Data unavailable"* without data fabrication.
 
 ---
 
@@ -44,30 +37,27 @@
 
 | Phase | Description | Status | Verification & Notes |
 |---|---|---|---|
-| **Phase 1** | Foundation & Globe Proof of Concept | 🟢 Complete (100%) | 3D globe, vector boundaries, search autocomplete, camera controls. |
-| **Phase 2** | Canonical Country Registry & Data Layer | 🟢 Complete (100%) | `test:phase2` passing: offline baseline, Wikipedia + World Bank + Commons enrichment. |
-| **Phase 3** | Country Workspace Route (`/country/[code]`) | 🟢 Complete (100%) | Dynamic route with PPR compliance, quick stats, indicators, media, sources. |
+| **Phase 1** | Foundation & 3D Globe Shell | 🟢 Complete (100%) | Realistic 3D Earth, Drei preloaded textures, raycasting picking, rotation & zoom controls. |
+| **Phase 2** | Canonical Country Registry & Hybrid Data | 🟢 Complete (100%) | 250 ISO alpha-3 records, offline snapshot, Wikipedia REST + World Bank + Commons enrichment. |
+| **Phase 3** | Country Workspace Route (`/country/[code]`) | 🟢 Complete (100%) | Dynamic route with Partial Prerendering (PPR), quick stats, indicators, media, sources. |
 | **Interface Redesign** | Mockup Layout & Adjacent Information Panel | 🟢 Complete (100%) | Split-screen workspace, in-place panel beside active globe, tabs, cities/landmarks, compass rose. |
-| **Phase 4** | Comparison Studio (`/compare`) | 🟢 Complete (100%) | 2-3 country selector, normalized bar charts with leader highlighting, matrix table. |
-| **Phase 5** | Geographic & Statistical Layers | 🟢 Complete (100%) | Thematic choropleths (Population, GDP per capita, Density), layer selector, interactive legend. |
+| **Phase 4** | Comparison Studio (`/compare`) | 🟢 Complete (100%) | 2-3 country selector, normalized bar charts with leader highlighting, 14 comparison metrics. |
+| **Phase 5** | Geographic & Statistical Layers | 🟢 Complete (100%) | Thematic choropleths (Population, GDP per capita, Density), 6-tier color ramp, interactive legend. |
 | **Phase 6** | Discovery, Rankings & Media | 🟢 Complete (100%) | Screen E `/discover` & Screen F `/rankings`, curated cards, leaderboards, search & category filters. |
 | **Phase 7** | Quizzes & Learning Center | 🟢 Complete (100%) | Screen G `/quiz`, capital, flag, geography, landmark quiz modes, keyboard nav, instant feedback. |
 | **Phase 8** | Saved Countries & Virtual Tours | 🟢 Complete (100%) | Screen H `/saved`, bookmarking adapter, custom tour creator, cinematic 3D flight player HUD. |
-| **Phase 9** | Local Time | ⚪ Next Up (0%) | IANA timezone resolution & live local time display. |
-| **Phase 10** | Hardening, Performance & Deployment | ⚪ Pending (0%) | Final audits, bundle optimization, and hosting validation. |
+| **Phase 9** | Local Time & IANA Resolution | 🟢 Complete (100%) | 341 validated IANA timezones, live ticking clocks, multi-zone switcher, city badges. |
+| **Phase 10** | Hardening, Performance & Deployment | 🟢 Complete (100%) | 404/Error boundaries, WebGL fallback, clean build, zero linter warnings, zero type errors. |
 
 ---
 
-## 3. Verified Codebase Artifacts
+## 3. Verified Application Routes
 
-- **`src/types/saved.ts`**: Types for Saved items, tour stops, virtual tours, and storage schema.
-- **`src/lib/storage-adapter.ts`**: Defensive localStorage persistence adapter with curated tour templates.
-- **`src/lib/saved-store.ts`**: Reactive Zustand store managing saved items and 3D globe virtual tour playback.
-- **`src/components/saved/SavedItemsList.tsx`**: Filterable list of bookmarked countries and destinations.
-- **`src/components/saved/VirtualToursList.tsx`**: Tour itinerary manager with stop reordering and player launch.
-- **`src/components/saved/VirtualTourPlayerModal.tsx`**: Floating 3D Virtual Tour player HUD with globe camera flight controls.
-- **`src/components/saved/CreateTourModal.tsx`**: Custom tour itinerary creator with country search.
-- **`src/components/saved/AddToTourModal.tsx`**: One-click modal to add any bookmark to existing itineraries.
-- **`src/components/saved/SavedStudioView.tsx`**: Main Saved and Virtual Tours studio coordinator.
-- **`src/app/saved/page.tsx`**: Route page for Screen H (`/saved`).
-- **`src/components/layout/AppHeader.tsx`**: Navigation updated with Explore, Discover, Rankings, Compare, Quizzes, and Saved & Tours.
+1. **`/` (Explore Workspace):** 3D Interactive Globe, raycasting country selection, layer selector & legend HUD, adjacent split-screen information panel, search autocomplete, floating virtual tour player.
+2. **`/compare` (Comparison Studio):** Side-by-side country comparison across 14 normalized indicators with relative visualization bars.
+3. **`/country/[code]` (Country Workspace):** In-depth country profile with Partial Prerendering (PPR), hero metadata, live local time, indicators, media gallery, and citations.
+4. **`/discover` (Culture & Destination Discovery):** Curated heritage cards, category filters (Cities, Landmarks, Nature, Cuisine, Festivals), region filters, and external Wikipedia links.
+5. **`/rankings` (Global Sovereign Rankings):** Global leaderboards across Population, Surface Area, Nominal GDP per Capita, and Population Density.
+6. **`/quiz` & `/learn` (Quizzes & Learning Center):** Interactive quiz arena with 4 categories, 3 difficulty tiers, score progress, and educational answer explanations.
+7. **`/saved` (Saved Bookmarks & Virtual Tours):** Personal bookmark manager, custom expedition builder, and 3D virtual tour player.
+8. **`/_not-found`:** Custom branded 404 page for invalid routes.

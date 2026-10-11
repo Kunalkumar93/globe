@@ -8,6 +8,23 @@ import {
 } from "@/lib/curated-places";
 import { useExploreStore } from "@/lib/explore-store";
 import { useSavedStore } from "@/lib/saved-store";
+import {
+  useLiveLocalTime,
+  getCountryTimezones,
+  formatTimezoneCity,
+} from "@/lib/timezone-service";
+
+function CityTimeBadge({ timezone }: { timezone?: string }) {
+  const time = useLiveLocalTime(timezone || "UTC");
+  if (!time.isMounted) return null;
+  return (
+    <div className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-[#070B14]/85 backdrop-blur-md border border-[#55D6E8]/30 text-[#55D6E8] shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+      <span>{time.isDaytime ? "☀️" : "🌙"}</span>
+      <span>{time.time24}</span>
+      <span className="text-[#94A3B8]">{time.timeZoneAbbr}</span>
+    </div>
+  );
+}
 
 interface PlaceInformationPanelProps {
   profile: CountryProfile;
@@ -30,6 +47,20 @@ export default function PlaceInformationPanel({
   const { record, fallbackSummary, wiki, indicators, media } = profile;
   const identity = getNationalIdentity(record.code);
   const curatedItems = getCuratedPlacesForCountry(record.code);
+
+  const countryZones =
+    record.timezones && record.timezones.length > 0
+      ? record.timezones
+      : getCountryTimezones(record.code);
+
+  const [selectedZone, setSelectedZone] = useState<string>("");
+
+  const activeZone =
+    selectedPlace?.timezone ||
+    (selectedZone && countryZones.includes(selectedZone) ? selectedZone : countryZones[0]) ||
+    "UTC";
+
+  const liveTime = useLiveLocalTime(activeZone);
 
   const { isSaved: checkIsSaved, toggleSaveCountry, tours, addStop } = useSavedStore();
   const isSaved = checkIsSaved(`country:${record.code}`);
@@ -166,6 +197,23 @@ export default function PlaceInformationPanel({
               <h3 className="text-lg font-bold text-[#E8EEF7] mt-0.5">
                 {selectedPlace.name}
               </h3>
+              {liveTime.isMounted && (
+                <div className="flex items-center gap-2 mt-1 text-[11px] font-mono text-[#55D6E8]">
+                  <span>{liveTime.isDaytime ? "☀️" : "🌙"}</span>
+                  <span className="font-bold">{liveTime.timeWithSeconds}</span>
+                  <span className="text-[#94A3B8]">{liveTime.timeZoneAbbr}</span>
+                  {selectedPlace.timezone && (
+                    <span className="text-[10px] text-[#94A3B8]">
+                      • {formatTimezoneCity(selectedPlace.timezone)}
+                    </span>
+                  )}
+                  {liveTime.relativeDiffString && (
+                    <span className="text-[10px] text-[#94A3B8]">
+                      ({liveTime.relativeDiffString})
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
             <button
               onClick={clearSelectedPlace}
@@ -258,11 +306,25 @@ export default function PlaceInformationPanel({
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-[#E8EEF7] tracking-tight">
                     {record.name}
                   </h1>
-                  {identity.nativeNameVariant && (
-                    <span className="text-xs text-[#94A3B8] font-medium">
-                      {identity.nativeNameVariant}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                    {identity.nativeNameVariant && (
+                      <span className="text-xs text-[#94A3B8] font-medium">
+                        {identity.nativeNameVariant}
+                      </span>
+                    )}
+                    {liveTime.isMounted && (
+                      <span className="flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded bg-[#070B14]/85 text-[#55D6E8] border border-[#55D6E8]/30 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+                        <span>{liveTime.isDaytime ? "☀️" : "🌙"}</span>
+                        <span className="font-bold">{liveTime.time24}</span>
+                        <span className="text-[#94A3B8]">{liveTime.timeZoneAbbr}</span>
+                        {countryZones.length > 1 && (
+                          <span className="text-[10px] text-[#FBBF24]">
+                            • {formatTimezoneCity(activeZone)}
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -366,13 +428,49 @@ export default function PlaceInformationPanel({
                       {record.languages?.[0] || "N/A"}
                     </span>
                   </div>
-                  <div className="flex justify-between py-0.5">
-                    <span className="text-[#94A3B8] flex items-center gap-1.5">
-                      <span>🕒</span> Time Zone
-                    </span>
-                    <span className="font-medium text-[#E8EEF7] font-mono text-[11px]">
-                      {record.timezones?.[0] || "UTC"}
-                    </span>
+                  <div className="flex flex-col py-1.5 border-t border-[var(--color-border)]/50 pt-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-[#94A3B8] flex items-center gap-1.5">
+                        <span>🕒</span> Local Time
+                      </span>
+                      <span className="font-semibold text-[#55D6E8] font-mono text-xs flex items-center gap-1">
+                        <span>{liveTime.isMounted && (liveTime.isDaytime ? "☀️" : "🌙")}</span>
+                        <span>{liveTime.isMounted ? liveTime.timeWithSeconds : "Loading..."}</span>
+                        <span className="text-[#94A3B8] text-[10px]">{liveTime.timeZoneAbbr}</span>
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-[10px] text-[#94A3B8] mt-1 font-mono">
+                      <span>{activeZone}</span>
+                      <span>{liveTime.utcOffset} {liveTime.relativeDiffString ? `• ${liveTime.relativeDiffString}` : ""}</span>
+                    </div>
+
+                    {countryZones.length > 1 && (
+                      <div className="mt-2 pt-1.5 border-t border-[var(--color-border)]/30">
+                        <div className="text-[10px] text-[#94A3B8] mb-1 flex items-center justify-between">
+                          <span>Multiple Zones ({countryZones.length}):</span>
+                          <span className="text-[#55D6E8] font-mono">{formatTimezoneCity(activeZone)}</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {countryZones.slice(0, 8).map((z) => {
+                            const isCurrent = activeZone === z;
+                            const cityName = formatTimezoneCity(z);
+                            return (
+                              <button
+                                key={z}
+                                onClick={() => setSelectedZone(z)}
+                                className={`text-[10px] px-2 py-0.5 rounded font-mono transition-all ${
+                                  isCurrent
+                                    ? "bg-[#55D6E8] text-[#070B14] font-bold shadow-[0_0_8px_rgba(85,214,232,0.4)]"
+                                    : "bg-[#152236] text-[#94A3B8] hover:text-[#E8EEF7] hover:bg-[#1E2E48]"
+                                }`}
+                              >
+                                {cityName}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div className="flex justify-between py-0.5">
                     <span className="text-[#94A3B8] flex items-center gap-1.5">
@@ -695,6 +793,7 @@ export default function PlaceInformationPanel({
                         description: city.summary,
                         imageUrl: city.imageUrl,
                         coordinates: city.coordinates,
+                        timezone: city.timezone,
                       })
                     }
                     className="ws-card p-3 rounded-[var(--radius-lg)] cursor-pointer hover:border-[#55D6E8]/50 transition-all group"
@@ -710,6 +809,11 @@ export default function PlaceInformationPanel({
                         <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#070B14]/80 text-[#55D6E8] text-[10px] font-mono border border-[#55D6E8]/30">
                           {city.highlight}
                         </span>
+                      )}
+                      {city.timezone && (
+                        <div className="absolute top-2 right-2">
+                          <CityTimeBadge timezone={city.timezone} />
+                        </div>
                       )}
                     </div>
                     <div className="mt-2.5">

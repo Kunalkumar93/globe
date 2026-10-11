@@ -1,4 +1,5 @@
 import type { CountryProfile } from "@/types/country";
+import { getLocalTimeInfo } from "./timezone-service";
 
 export interface MetricDefinition {
   id: string;
@@ -226,18 +227,21 @@ export const COMPARISON_METRICS: MetricDefinition[] = [
   },
   {
     id: "timezone",
-    label: "Primary Time Zone",
+    label: "Primary Time Zone & Local Time",
     category: "Health & Society",
     unit: "Timezone",
     source: "IANA Time Zone Database",
     isNumeric: false,
     extract: (p) => {
-      const tz = p.record.timezones?.[0];
+      const tz = p.record.timezones?.[0] || "UTC";
+      const info = getLocalTimeInfo(tz);
+      const zoneCount = p.record.timezones?.length || 1;
+      const zoneNote = zoneCount > 1 ? ` (${zoneCount} zones)` : "";
       return {
         rawNum: null,
-        display: tz || "UTC",
+        display: `${tz} • ${info.time24} ${info.timeZoneAbbr}${zoneNote}`,
         year: undefined,
-        isMissing: !tz,
+        isMissing: !p.record.timezones || p.record.timezones.length === 0,
       };
     },
   },
