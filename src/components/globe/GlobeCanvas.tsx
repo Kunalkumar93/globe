@@ -2,12 +2,12 @@
 
 import React, { useState, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import GlobeControls from "./GlobeControls";
 import GlobeTooltip from "./GlobeTooltip";
 import type { CountryRecord } from "@/types/country";
 import { getAllCountrySummaries } from "@/lib/country-registry";
+import { useExploreStore } from "@/lib/explore-store";
 
 // Dynamically import GlobeScene with ssr: false
 const GlobeScene = dynamic(() => import("./GlobeScene"), {
@@ -23,7 +23,8 @@ const GlobeScene = dynamic(() => import("./GlobeScene"), {
 });
 
 export default function GlobeCanvas() {
-  const router = useRouter();
+  const selectCountry = useExploreStore((s) => s.selectCountry);
+  const selectedCountryCode = useExploreStore((s) => s.selectedCountryCode);
 
   const [hasWebGL] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
@@ -52,9 +53,9 @@ export default function GlobeCanvas() {
 
   const handleSelectCountry = useCallback(
     (code: string) => {
-      router.push(`/country/${code.toLowerCase()}`);
+      selectCountry(code);
     },
-    [router]
+    [selectCountry]
   );
 
   const handleZoomIn = () => {
@@ -119,6 +120,7 @@ export default function GlobeCanvas() {
       {/* 3D Scene */}
       <GlobeScene
         hoveredCode={hoveredCountry ? hoveredCountry.code : null}
+        selectedCode={selectedCountryCode}
         onHoverCountry={handleHoverCountry}
         onSelectCountry={handleSelectCountry}
         autoRotate={autoRotate}

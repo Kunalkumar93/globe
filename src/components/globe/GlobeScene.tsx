@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Stars } from "@react-three/drei";
+import { OrbitControls, Stars, Html } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import {
@@ -11,11 +11,13 @@ import {
   computeFeatureBBox,
   findCountryAtPoint,
   vector3ToLatLon,
+  latLonToVector3,
   buildBordersGeometry,
   buildFeatureBorderGeometry,
 } from "@/lib/geo-utils";
 import { getCountryByCode } from "@/lib/country-registry";
 import type { CountryRecord } from "@/types/country";
+import { useExploreStore } from "@/lib/explore-store";
 
 const GLOBE_RADIUS = 2.0;
 
@@ -40,6 +42,7 @@ const AtmosphereShader = {
 interface EarthMeshProps {
   features: GeoFeature[];
   hoveredCode: string | null;
+  selectedCode: string | null;
   onHoverCountry: (
     country: CountryRecord | null,
     screenPos: { x: number; y: number } | null
@@ -51,6 +54,7 @@ interface EarthMeshProps {
 function EarthMesh({
   features,
   hoveredCode,
+  selectedCode,
   onHoverCountry,
   onSelectCountry,
   setIsInteracting,
@@ -69,10 +73,12 @@ function EarthMesh({
 
     loader.load("/textures/earth-blue-marble.jpg", (map) => {
       map.colorSpace = THREE.SRGBColorSpace;
+      map.needsUpdate = true;
       if (isMounted) setTextures((prev) => ({ ...prev, map }));
     });
 
     loader.load("/textures/earth-topology.png", (bumpMap) => {
+      bumpMap.needsUpdate = true;
       if (isMounted) setTextures((prev) => ({ ...prev, bumpMap }));
     });
 
@@ -87,13 +93,36 @@ function EarthMesh({
     return buildBordersGeometry(features, GLOBE_RADIUS + 0.003);
   }, [features]);
 
-  // Highlighted feature border
-  const highlightedGeo = useMemo(() => {
-    if (!hoveredCode || features.length === 0) return null;
+  // Highlighted feature border (hover)
+  const hoveredGeo = useMemo(() => {
+    if (!hoveredCode || hoveredCode === selectedCode || features.length === 0) return null;
     const feat = features.find((f) => f.code === hoveredCode);
     if (!feat) return null;
     return buildFeatureBorderGeometry(feat, GLOBE_RADIUS + 0.006);
-  }, [hoveredCode, features]);
+  }, [hoveredCode, selectedCode, features]);
+
+  // Selected feature border (active selection)
+  const selectedGeo = useMemo(() => {
+    if (!selectedCode || features.length === 0) return null;
+    const feat = features.find((f) => f.code === selectedCode);
+    if (!feat) return null;
+    return buildFeatureBorderGeometry(feat, GLOBE_RADIUS + 0.008);
+  }, [selectedCode, features]);
+
+  // Selected country centroid for badge pin
+  const selectedCountry = useMemo(() => {
+    if (!selectedCode) return null;
+    return getCountryByCode(selectedCode);
+  }, [selectedCode]);
+
+  const selectedPosition = useMemo(() => {
+    if (!selectedCountry?.coordinates) return null;
+    return latLonToVector3(
+      selectedCountry.coordinates.lat,
+      selectedCountry.coordinates.lon,
+      GLOBE_RADIUS * 1.02
+    );
+  }, [selectedCountry]);
 
   // Pointer move handler
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -145,7 +174,7 @@ function EarthMesh({
           bumpScale={0.04}
           roughness={0.7}
           metalness={0.1}
-          color={textures.map ? 0xffffff : 0x152236}
+          color={textures.map ? 0xffffff : 0x0a162b}
         />
       </mesh>
 
@@ -161,17 +190,45 @@ function EarthMesh({
         </lineSegments>
       )}
 
-      {/* Hovered / Selected Country Highlight */}
-      {highlightedGeo && (
-        <lineSegments geometry={highlightedGeo}>
+      {/* Hovered Country Highlight */}
+      {hoveredGeo && (
+        <lineSegments geometry={hoveredGeo}>
           <lineBasicMaterial
             color={new THREE.Color("#55D6E8")}
             transparent
-            opacity={0.95}
-            linewidth={2}
+            opacity={0.8}
             depthWrite={false}
           />
         </lineSegments>
+      )}
+
+      {/* Selected Country Highlight */}
+      {selectedGeo && (
+        <lineSegments geometry={selectedGeo}>
+          <lineBasicMaterial
+            color={new THREE.Color("#55D6E8")}
+            transparent
+            opacity={1.0}
+            depthWrite={false}
+          />
+        </lineSegments>
+      )}
+
+      {/* Selected Country Floating Badge (Matching Mockup) */}
+      {selectedPosition && selectedCountry && (
+        <Html position={[selectedPosition.x, selectedPosition.y, selectedPosition.z]} center>
+          <div className="bg-[#101B2C]/90 backdrop-blur-md border border-[#55D6E8]/60 rounded-[var(--radius-md)] px-3 py-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.8),0_0_12px_rgba(85,214,232,0.3)] flex items-center gap-2 pointer-events-auto select-none min-w-[120px] animate-fadeIn">
+            <span className="text-xl leading-none">{selectedCountry.flagEmoji || "🌐"}</span>
+            <div>
+              <div className="text-xs font-bold text-[#E8EEF7] leading-tight">
+                {selectedCountry.name}
+              </div>
+              <div className="text-[10px] text-[#94A3B8] font-mono leading-none mt-0.5">
+                {selectedCountry.region || "Global"}
+              </div>
+            </div>
+          </div>
+        </Html>
       )}
 
       {/* Atmosphere Rim Glow */}
@@ -189,7 +246,7 @@ function EarthMesh({
   );
 }
 
-// Controls bridge to expose controls ref to parent
+// Controls bridge with smooth camera flight
 interface ControlsBridgeProps {
   controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
   autoRotate: boolean;
@@ -204,9 +261,28 @@ function ControlsBridge({
   setIsInteracting,
 }: ControlsBridgeProps) {
   const { camera } = useThree();
+  const cameraTarget = useExploreStore((s) => s.cameraTarget);
+  const targetVecRef = useRef<THREE.Vector3 | null>(null);
+
+  useEffect(() => {
+    if (cameraTarget) {
+      const zoomDist = cameraTarget.zoom || 4.2;
+      const targetPos = latLonToVector3(cameraTarget.lat, cameraTarget.lon, zoomDist);
+      targetVecRef.current = targetPos;
+    }
+  }, [cameraTarget]);
 
   useFrame(() => {
     if (controlsRef.current) {
+      if (targetVecRef.current && !isInteracting) {
+        camera.position.lerp(targetVecRef.current, 0.04);
+        camera.lookAt(0, 0, 0);
+        controlsRef.current.target.set(0, 0, 0);
+
+        if (camera.position.distanceTo(targetVecRef.current) < 0.05) {
+          targetVecRef.current = null;
+        }
+      }
       controlsRef.current.update();
     }
   });
@@ -219,11 +295,14 @@ function ControlsBridge({
       camera={camera}
       enableDamping
       dampingFactor={0.06}
-      minDistance={2.5}
+      minDistance={2.4}
       maxDistance={7.5}
-      autoRotate={autoRotate && !isInteracting}
-      autoRotateSpeed={0.5}
-      onStart={() => setIsInteracting(true)}
+      autoRotate={autoRotate && !isInteracting && !cameraTarget}
+      autoRotateSpeed={0.4}
+      onStart={() => {
+        setIsInteracting(true);
+        targetVecRef.current = null;
+      }}
       onEnd={() => setIsInteracting(false)}
     />
   );
@@ -231,6 +310,7 @@ function ControlsBridge({
 
 export interface GlobeSceneProps {
   hoveredCode: string | null;
+  selectedCode?: string | null;
   onHoverCountry: (
     country: CountryRecord | null,
     screenPos: { x: number; y: number } | null
@@ -242,6 +322,7 @@ export interface GlobeSceneProps {
 
 export default function GlobeScene({
   hoveredCode,
+  selectedCode,
   onHoverCountry,
   onSelectCountry,
   autoRotate,
@@ -298,6 +379,7 @@ export default function GlobeScene({
         <EarthMesh
           features={features}
           hoveredCode={hoveredCode}
+          selectedCode={selectedCode || null}
           onHoverCountry={onHoverCountry}
           onSelectCountry={onSelectCountry}
           setIsInteracting={setIsInteracting}

@@ -1,46 +1,37 @@
 # WorldSphere — Implementation Status
 
-**Document Version:** 1.3  
+**Document Version:** 1.4  
 **Last Updated:** 11 October 2026  
-**Status:** Phase 1, Phase 2 & Phase 3 Complete & Verified — Proceeding to Phase 4
+**Status:** Interface Redesign & Adjacent Information Panel Complete & Verified — Proceeding to Phase 4
 
 ---
 
 ## 1. Executive Summary
 
+- **Reference Interface Redesign & Interactive Side Panel:** **100% COMPLETE & VERIFIED.**
+  - **Visual Hierarchy & Mockup Fidelity:**
+    - Full-fidelity realization of reference mockup (`input_file_0.png`): Deep space background (`#070B14`), glacier cyan accents (`#55D6E8`), clean typography, glassmorphism card styling.
+    - Top navigation bar: WorldSphere logo, `Explore`, `Countries`, `Compare`, `Maps`, `Quizzes`, `Travel`, `Saved`, search input with keyboard navigation, and ambient theme toggle.
+    - Floating home elements: Floating search bar ("Search for a country, city or destination..."), left hero statement ("Explore Our Amazing World" + "Start Exploring →"), top-right compass rose with red/white needle and camera controls, Quick Stats card (195 Countries, 7 Continents, 8.1B People, 71% Ocean coverage), 5 Feature shortcut cards (Explore Countries, Compare, Interactive Maps, Take Quizzes, Plan Your Next Trip), and 5 Featured Destinations cards (Santorini, Machu Picchu, Kyoto, Banff National Park, Serengeti).
+  - **Core Interaction Model (In-Workspace Split Screen):**
+    - Selecting any country (via 3D globe click, search result, or featured destination) **does not navigate away** to a separate page.
+    - An adjacent, vertically scrollable Information Panel opens on the right side while keeping the 3D globe active, visible, and interactive on the left side.
+    - Globe auto-resizes seamlessly via Three.js / R3F without remounting or resetting WebGL context.
+    - Smooth camera glide (`useFrame` lerp) focuses on the selected country or landmark coordinates.
+    - Selected country boundary lights up with a glowing cyan border; floating 3D badge pins to the centroid.
+    - Selecting another country updates the existing panel instantly without layout jumps.
+    - Clicking `< Back to globe` smoothly closes the panel and restores the wider globe exploration workspace.
+  - **Information Panel Architecture (`PlaceInformationPanel.tsx`):**
+    - **Header:** `< Back to globe` action, canonical ISO badge, and close button.
+    - **Country Hero:** Full-width destination visual (e.g. Mount Fuji for Japan), flag, country name, native name variant (e.g. `日本 (Nihon / Nippon)`), overview narrative, `Save` and `+ Add to Travel List` controls.
+    - **Navigation Tabs:** Horizontal scrollable tab bar (`Overview`, `Facts & Stats`, `Culture`, `Cities`, `Landmarks`, `Cuisine`, `Travel`, `Sources`) with active state switching.
+    - **Overview Tab:** Key Facts card (Capital, Continent, Region, Population, Area, Currency, Primary Language, Time Zone, Internet TLD), Inset Location card with "View on interactive globe →", 4 statistical cards (Population, GDP Nominal, GDP per Capita, Life Expectancy) with reference years, narrative "About" section with photo carousel slider and Wikipedia link, bottom identity cards for Flag, Emblem, National Anthem player, and open data Sources.
+    - **Contextual Place Views:** Clicking a city (e.g. Tokyo, Kyoto, Osaka) or landmark (e.g. Mount Fuji) opens an integrated contextual card with image, coordinates, description, and "Focus on Globe →" action.
+
 - **Phase 1 (Foundation & Globe Proof of Concept):** **100% COMPLETE & VERIFIED.**
-  - Immersive 3D interactive Earth with NASA Blue Marble day texture, topological bump mapping, cinematic atmosphere rim glow, and background starfield.
-  - Vector country boundary lines rendered from preprocessed TopoJSON (`public/data/world-countries.json`, 177 sovereign entities with canonical ISO alpha-3 codes).
-  - Raycaster hit testing with bounding-box optimization and `d3.geoContains` for 100% polygon picking accuracy.
-  - Dynamic country hover tooltip with flag emoji, name, capital, and ISO code.
-  - Floating camera controls: Zoom In, Zoom Out, Reset View, and Auto-Rotation toggle (pauses on interaction).
-  - Application header with brand mark, primary navigation (`Explore`, `Compare`, `Discover`, `Learn`, `Saved`), and live fuzzy search dropdown with keyboard navigation.
-  - Bottom discovery strip featuring country shortcuts, random country picker, and quick mode buttons.
-  - WebGL-unavailable graceful 2D fallback state.
-  - Verified in browser with 0 console errors.
-
 - **Phase 2 (Canonical Country Registry & Data Layer):** **100% COMPLETE & VERIFIED.**
-  - Hybrid data architecture fully operational:
-    1. **Local Baseline Snapshot:** 250 countries populated with ISO alpha-3, capitals, currencies, languages, timezones, and sources in `src/data/countries.json` + curated `src/data/fallback-summaries.json`.
-    2. **Offline Rendering Guarantee:** `getBaselineProfile(code)` delivers synchronous, zero-network country profiles immediately.
-    3. **World Bank API Client:** `src/lib/api-clients/world-bank.ts` fetches GDP, GDP per capita, Population, and Life Expectancy with normalized units and reference years. Missing values remain explicitly `null` (never replaced with 0).
-    4. **Wikipedia REST API Client:** `src/lib/api-clients/wikipedia.ts` retrieves encyclopedic extracts, canonical article URLs, and thumbnail assets.
-    5. **Wikimedia Commons API Client:** `src/lib/api-clients/wikimedia.ts` fetches high-resolution licensed photography with author and license attribution.
-    6. **Centralized Data Service:** `src/lib/country-data.ts` coordinates baseline and enrichment with in-flight promise deduplication and in-memory TTL caching.
-  - Automated test suite `scripts/test-phase2.ts` passing 100%.
-
-- **Phase 3 (Country Workspace):** **100% COMPLETE & VERIFIED.**
-  - Dynamic route `src/app/country/[code]/page.tsx` with dynamic SEO metadata, case-insensitive code/alpha2/name resolution, and graceful not-found fallback.
-  - Country Hero (`src/components/country/CountryHero.tsx`): Flag emoji, country name, official title, ISO alpha-3/alpha-2 badges, geographical coordinates, "Globe", "Compare", "Save", and "Wikipedia" actions.
-  - Quick Statistics Grid (`src/components/country/CountryQuickStats.tsx`): 8 key metric cards (Capital, Population, Area, GDP, GDP per capita, Life Expectancy, Currencies, Languages) with units, source badges, and reporting years.
-  - Tabbed Workspace Navigation (`src/components/country/CountryWorkspaceView.tsx`):
-    - **Overview:** Encyclopedic summary with Wikimedia article thumbnail and attribution.
-    - **Economy & Indicators:** Standardized World Bank indicator cards with source years and World Bank portal links.
-    - **Media & Sights:** Photography cards from Wikimedia Commons with author, license tags, and Commons page links.
-    - **Sources & Citations:** Transparent provenance citations for all data providers and licenses.
-  - Verified in browser on live routes `/country/rus` and `/country/xyz` with zero console errors.
-
-- **Build & Quality Gates:** Type checking (`tsc --noEmit`), linting (`eslint src`), and production build (`next build`) pass with zero errors and zero warnings.
+- **Phase 3 (Country Workspace Route):** **100% COMPLETE & VERIFIED.**
+- **Build & Quality Gates:** Type checking (`tsc --noEmit`), linting (`eslint src`), unit/integration test (`npm run test:phase2`), and production build (`next build`) all pass with zero errors.
 
 ---
 
@@ -48,9 +39,10 @@
 
 | Phase | Description | Status | Verification & Notes |
 |---|---|---|---|
-| **Phase 1** | Foundation & Globe Proof of Concept | 🟢 Complete (100%) | Verified in browser: 3D globe, vector boundaries, search autocomplete, camera controls, 0 console errors. |
-| **Phase 2** | Canonical Country Registry & Data Layer | 🟢 Complete (100%) | Verified via `npm run test:phase2`: offline baseline profile, async enrichment (Wikipedia + World Bank + Commons), deduplication. |
-| **Phase 3** | Country Workspace (`/country/[code]`) | 🟢 Complete (100%) | Verified in browser on `/country/rus`: Hero, Quick Stats, Overview, Economy, Media Gallery, Sources tabs, and `/country/xyz` not-found fallback. |
+| **Phase 1** | Foundation & Globe Proof of Concept | 🟢 Complete (100%) | 3D globe, vector boundaries, search autocomplete, camera controls. |
+| **Phase 2** | Canonical Country Registry & Data Layer | 🟢 Complete (100%) | `test:phase2` passing: offline baseline, Wikipedia + World Bank + Commons enrichment. |
+| **Phase 3** | Country Workspace Route (`/country/[code]`) | 🟢 Complete (100%) | Dynamic route with PPR compliance, quick stats, indicators, media, sources. |
+| **Interface Redesign** | Mockup Layout & Adjacent Information Panel | 🟢 Complete (100%) | Split-screen workspace, in-place panel beside active globe, tabs, cities/landmarks, compass rose, verified via browser automation. |
 | **Phase 4** | Comparison Studio (`/compare`) | ⚪ Next Up (0%) | Multi-country comparison (2-3 countries), search selectors, metric comparison table, and normalized bar charts. |
 | **Phase 5** | Geographic & Statistical Layers | ⚪ Pending (0%) | Choropleth layers (Population, GDP) and legend overlay on globe. |
 | **Phase 6** | Discovery, Rankings & Media | ⚪ Pending (0%) | Curated discovery cards and global rankings. |
@@ -63,23 +55,12 @@
 
 ## 3. Verified Codebase Artifacts
 
-- **`src/app/country/[code]/page.tsx`**: Dynamic workspace route with Suspense streaming, Next.js 16 Partial Prerendering compliance, and dynamic SEO metadata.
-- **`src/components/country/CountryWorkspaceView.tsx`**: Tabbed workspace shell.
-- **`src/components/country/CountryHero.tsx`**: Identity hero banner with quick actions.
-- **`src/components/country/CountryQuickStats.tsx`**: 8-stat indicator grid with source years and units.
-- **`src/components/country/CountryOverview.tsx`**: Encyclopedic summary with thumbnail.
-- **`src/components/country/CountryEconomy.tsx`**: Macroeconomic indicators from World Bank.
-- **`src/components/country/CountryMediaGallery.tsx`**: Wikimedia Commons photo gallery with license badges.
-- **`src/components/country/CountrySources.tsx`**: Citations and open data licenses.
-- **`src/lib/country-data.ts`**: Unified hybrid data service.
-- **`src/lib/api-clients/`**: World Bank, Wikipedia, and Wikimedia API adapters.
-
----
-
-## 4. Next Recommended Task
-
-- **Phase 4 (Comparison Studio at `/compare`):**
-  1. Implement `/compare` page with search selectors for comparing up to 3 countries.
-  2. Display side-by-side normalized indicators (Population, Area, GDP, GDP per capita, Life Expectancy).
-  3. Interactive comparative charts with explicit units and reference years.
-  4. URL query param support (e.g. `/compare?c1=USA&c2=CHN`) for direct links.
+- **`src/app/page.tsx`**: Main exploration workspace featuring responsive split-screen layout between interactive 3D globe and adjacent information panel.
+- **`src/lib/explore-store.ts`**: Single source of truth Zustand store managing selection, current profile, panel visibility, active tab, and camera target.
+- **`src/components/panel/PlaceInformationPanel.tsx`**: Rich adjacent panel matching reference mockup layout, hero, 8 tabs, 4 stat cards, key facts, location, anthems, emblems, and contextual place views.
+- **`src/components/home/HomeHeroOverlay.tsx`**: Floating hero text, search bar, Quick Stats card, 5 feature cards, and 5 featured destinations cards.
+- **`src/components/globe/GlobeCanvas.tsx`**: Connected to `explore-store` for selection, passes state to `GlobeScene`.
+- **`src/components/globe/GlobeScene.tsx`**: Real-time country highlighting, camera lerp flight, and 3D floating badge pins.
+- **`src/components/globe/GlobeControls.tsx`**: Compass rose with red/white needle and camera controls in top right.
+- **`src/components/layout/AppHeader.tsx`**: Top navigation matching mockup with search and ambient theme button.
+- **`src/lib/curated-places.ts`**: Curated city, landmark, cuisine, national identity, and anthem metadata.
