@@ -69,6 +69,7 @@ export default function AppHeader() {
     { label: "Discover", href: "/discover" },
     { label: "Rankings", href: "/rankings" },
     { label: "Compare", href: "/compare" },
+    { label: "Quizzes", href: "/quiz" },
   ];
 
   return (
