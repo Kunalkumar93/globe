@@ -1,14 +1,12 @@
 # WorldSphere — Implementation Status
 
-**Document Version:** 1.1  
+**Document Version:** 1.2  
 **Last Updated:** 11 October 2026  
-**Status:** Phase 1 Complete & Verified — Proceeding to Phase 2/3
+**Status:** Phase 1 & Phase 2 Complete & Verified — Proceeding to Phase 3
 
 ---
 
 ## 1. Executive Summary
-
-Development was resumed following an inspection of the codebase against `PROJECT_REQUIREMENTS_v2_HYBRID_DATA.md` and `IMPLEMENTATION_GUIDE_v2_HYBRID_DATA.md`.
 
 - **Phase 1 (Foundation & Globe Proof of Concept):** **100% COMPLETE & VERIFIED.**
   - Immersive 3D interactive Earth with NASA Blue Marble day texture, topological bump mapping, cinematic atmosphere rim glow, and background starfield.
@@ -20,6 +18,17 @@ Development was resumed following an inspection of the codebase against `PROJECT
   - Bottom discovery strip featuring country shortcuts, random country picker, and quick mode buttons.
   - WebGL-unavailable graceful 2D fallback state.
   - Verified in browser with 0 console errors.
+
+- **Phase 2 (Canonical Country Registry & Data Layer):** **100% COMPLETE & VERIFIED.**
+  - Hybrid data architecture fully operational:
+    1. **Local Baseline Snapshot:** 250 countries populated with ISO alpha-3, capitals, currencies, languages, timezones, and sources in `src/data/countries.json` + curated `src/data/fallback-summaries.json`.
+    2. **Offline Rendering Guarantee:** `getBaselineProfile(code)` delivers synchronous, zero-network country profiles immediately.
+    3. **World Bank API Client:** `src/lib/api-clients/world-bank.ts` fetches GDP, GDP per capita, Population, and Life Expectancy with normalized units and reference years. Missing values remain explicitly `null` (never replaced with 0).
+    4. **Wikipedia REST API Client:** `src/lib/api-clients/wikipedia.ts` retrieves encyclopedic extracts, canonical article URLs, and thumbnail assets.
+    5. **Wikimedia Commons API Client:** `src/lib/api-clients/wikimedia.ts` fetches high-resolution licensed photography with author and license attribution.
+    6. **Centralized Data Service:** `src/lib/country-data.ts` coordinates baseline and enrichment with in-flight promise deduplication and in-memory TTL caching.
+  - Automated test suite `scripts/test-phase2.ts` passing 100%.
+
 - **Build & Quality Gates:** Type checking (`tsc --noEmit`), linting (`eslint src`), and production build (`next build`) pass with zero errors and zero warnings.
 
 ---
@@ -29,7 +38,7 @@ Development was resumed following an inspection of the codebase against `PROJECT
 | Phase | Description | Status | Verification & Notes |
 |---|---|---|---|
 | **Phase 1** | Foundation & Globe Proof of Concept | 🟢 Complete (100%) | Verified in browser via automated subagent: 3D globe, boundaries, search autocomplete, camera controls, and 0 console errors. |
-| **Phase 2** | Canonical Country Registry & Data Layer | 🟡 In Progress (~60%) | Canonical registry with 250 countries populated in `src/data/countries.json`. External API adapters (Wikipedia REST API, World Bank indicators, Wikimedia Commons) in progress. |
+| **Phase 2** | Canonical Country Registry & Data Layer | 🟢 Complete (100%) | Verified via `npm run test:phase2`: offline baseline profile, async enrichment (Wikipedia + World Bank + Commons), deduplication, and missing data handling. |
 | **Phase 3** | Country Workspace (`/country/[code]`) | ⚪ Next Up (0%) | Dynamic country profile route, quick stats, overview, geography, economy, and culture tabs. |
 | **Phase 4** | Comparison Studio (`/compare`) | ⚪ Pending (0%) | Multi-country comparison and normalized metric charts. |
 | **Phase 5** | Geographic & Statistical Layers | ⚪ Pending (0%) | Choropleth layers (Population, GDP) and legend overlay on globe. |
@@ -43,37 +52,38 @@ Development was resumed following an inspection of the codebase against `PROJECT
 
 ## 3. Verified Codebase Artifacts
 
-- **`src/app/layout.tsx`**: WorldSphere brand metadata and viewport styling.
-- **`src/app/page.tsx`**: Full-screen 3D globe homepage with application header and discovery strip.
-- **`src/components/layout/AppHeader.tsx`**: Fixed header with brand badge, search with keyboard-accessible autocomplete, and primary navigation links.
-- **`src/components/globe/GlobeScene.tsx`**: Three.js & React Three Fiber scene with textured sphere, atmosphere shader, country boundary lines, and raycasting.
-- **`src/components/globe/GlobeCanvas.tsx`**: Dynamic client wrapper with WebGL detection and fallback.
-- **`src/components/globe/GlobeControls.tsx`**: Floating zoom/reset/rotate control widget.
-- **`src/components/globe/GlobeTooltip.tsx`**: Floating tooltip displaying hovered country details.
-- **`src/components/home/DiscoveryStrip.tsx`**: Bottom strip with featured country shortcuts and random country action.
-- **`src/lib/geo-utils.ts`**: Cartesian/spherical coordinate transforms, bounding-box calculation, `geoContains` hit detection, and line geometry builder.
-- **`src/data/countries.json`**: Enriched dataset of 250 countries with ISO alpha-3, capitals, currencies, languages, timezones, and sources.
-- **`public/data/world-countries.json`**: Preprocessed 177-country TopoJSON boundary dataset.
-- **`public/textures/`**: NASA Blue Marble diffuse, night lights, and topological bump maps.
-- **Git Repository:** Git initialized with initial checkpoint commit.
+- **`src/types/country.ts`**: Types defined (`CountryRecord`, `CountrySummary`, `IndicatorValue`, `WikiSummary`, `MediaAsset`, `DataLayer`, `CountryProfile`).
+- **`src/data/countries.json`**: Enriched dataset of 250 countries with ISO alpha-3 keys.
+- **`src/data/fallback-summaries.json`**: Curated fallback encyclopedic summaries.
+- **`src/lib/country-registry.ts`**: O(1) lookups by code/alpha2, fuzzy search, and region filters.
+- **`src/lib/api-clients/world-bank.ts`**: World Bank indicator client with unit/year normalization.
+- **`src/lib/api-clients/wikipedia.ts`**: Wikipedia REST API client for summaries and thumbnails.
+- **`src/lib/api-clients/wikimedia.ts`**: Wikimedia Commons client with licensing attribution.
+- **`src/lib/country-data.ts`**: Centralized country data orchestrator with caching and in-flight deduplication.
+- **`scripts/test-phase2.ts`**: Automated verification test for Phase 2 hybrid data layer.
+- **`src/components/globe/`**: 3D globe scene, canvas, controls, and tooltip.
+- **`src/components/layout/AppHeader.tsx`**: Header with search autocomplete and navigation.
+- **`src/components/home/DiscoveryStrip.tsx`**: Bottom quick-access strip.
 
 ---
 
 ## 4. Current Blockers & Technical Considerations
 
-- None. Next.js 16.4.0 (Turbopack) and Three.js work smoothly without hydration or SSR issues.
+- None. Both local datasets and external REST endpoints operate reliably without secret credentials or authentication blocks.
 
 ---
 
 ## 5. Next Recommended Task
 
-- **Phase 2 & Phase 3**:
-  1. Build external data adapters (`src/lib/api-clients/`):
-     - `wikipedia.ts`: Wikipedia REST API client for summaries, article URLs, and thumbnail enrichment with caching and graceful local fallback.
-     - `world-bank.ts`: World Bank API client for economic/population indicators with unit and reference year normalization.
-     - `wikimedia.ts`: Wikimedia Commons image client with licensing attribution.
-  2. Implement Country Workspace route (`src/app/country/[code]/page.tsx`):
-     - Country Hero (flag, name, region, introduction, quick actions).
-     - Quick statistics grid (population, area, capital, currency, languages).
-     - Multi-section workspace (Geography, Economy, Culture, Tourist Attractions, Source Links).
-     - "Explore on Globe" return action.
+- **Phase 3 (Country Workspace):**
+  1. Implement dynamic route `src/app/country/[code]/page.tsx`.
+  2. Implement Country Hero (`src/components/country/CountryHero.tsx`):
+     - Flag, country name, official name, region, introduction, and "Explore on Globe" return action.
+  3. Implement Quick Statistics grid (`src/components/country/CountryQuickStats.tsx`):
+     - Population, Area, Capital, Currency, Languages, GDP, and GDP per capita with source year badges and units.
+  4. Implement Thematic Sections:
+     - Overview (`CountryOverview.tsx`): Wikipedia extract or local fallback with source link.
+     - Economy (`EconomySection.tsx`): World Bank indicators.
+     - Media Gallery (`CountryGallery.tsx`): Wikimedia Commons photos with author and license badges.
+     - Sources & References (`SourcesSection.tsx`): Citations and external links.
+  5. Handle unknown country codes with a graceful Not-Found state.

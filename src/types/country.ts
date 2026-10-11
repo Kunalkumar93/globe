@@ -106,3 +106,13 @@ export type DataLayer = {
   colorScale: [string, string]; // [low, high] hex
   missingColor: string;
 };
+
+/** Unified composite country profile combining baseline record with enrichment */
+export type CountryProfile = {
+  record: CountryRecord;
+  fallbackSummary: string;
+  wiki: WikiSummary | null;
+  indicators: Record<string, IndicatorValue>;
+  media: MediaAsset[];
+  isEnriched: boolean;
+};
