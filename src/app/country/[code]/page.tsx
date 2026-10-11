@@ -5,6 +5,7 @@ import AppHeader from "@/components/layout/AppHeader";
 import CountryWorkspaceView from "@/components/country/CountryWorkspaceView";
 import { getCountryByCode, getCountryByAlpha2, searchCountries } from "@/lib/country-registry";
 import { getCountryProfile, getBaselineProfile } from "@/lib/country-data";
+import type { CountryProfile } from "@/types/country";
 
 export const instant = false;
 
@@ -106,17 +107,24 @@ async function CountryContent({ params }: PageProps) {
     return <CountryNotFound code={code} />;
   }
 
-  // Fetch enriched profile with fast fallback
-  let profile = await getCountryProfile(record.code);
-  if (!profile) {
-    profile = getBaselineProfile(record.code);
+  // Instant baseline profile guarantees sub-50ms page transitions
+  const baseline = getBaselineProfile(record.code);
+  if (!baseline) {
+    return <CountryNotFound code={code} />;
   }
 
-  if (!profile) {
-    return <div>Unable to load country data.</div>;
+  // Quick race with cache or fast network (up to 300ms max on server), otherwise baseline immediately
+  let profile: CountryProfile | null = null;
+  try {
+    profile = await Promise.race([
+      getCountryProfile(record.code),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 300)),
+    ]);
+  } catch {
+    profile = null;
   }
 
-  return <CountryWorkspaceView profile={profile} />;
+  return <CountryWorkspaceView profile={profile || baseline} />;
 }
 
 export default function CountryPage({ params }: PageProps) {

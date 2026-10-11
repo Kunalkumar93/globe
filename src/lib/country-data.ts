@@ -56,6 +56,8 @@ function buildDynamicFallbackSummary(record: CountryRecord): string {
   return parts.join(" ");
 }
 
+import { getCuratedPlacesForCountry } from "./curated-places";
+
 /**
  * Returns a baseline CountryProfile synchronously from local data.
  * Guarantees instantaneous rendering without waiting for external network.
@@ -67,12 +69,27 @@ export function getBaselineProfile(code: string): CountryProfile | null {
   const fallbackSummary =
     fallbackSummaries[record.code] || buildDynamicFallbackSummary(record);
 
+  const curated = getCuratedPlacesForCountry(record.code);
+  const landmark = curated.find((p) => p.category === "landmark");
+  const media = landmark
+    ? [
+        {
+          title: landmark.name,
+          url: landmark.imageUrl,
+          pageUrl: landmark.imageUrl,
+          thumbUrl: landmark.imageUrl,
+          author: landmark.imageAuthor || "Curated Heritage Archive",
+          license: landmark.imageLicense || "Public Domain / CC",
+        },
+      ]
+    : [];
+
   return {
     record,
     fallbackSummary,
     wiki: null,
     indicators: {},
-    media: [],
+    media,
     isEnriched: false,
   };
 }

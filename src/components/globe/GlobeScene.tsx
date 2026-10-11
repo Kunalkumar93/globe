@@ -307,7 +307,7 @@ function ControlsBridge({
   useFrame(() => {
     if (controlsRef.current) {
       if (targetVecRef.current && !isInteracting) {
-        camera.position.lerp(targetVecRef.current, 0.04);
+        camera.position.lerp(targetVecRef.current, 0.08);
         camera.lookAt(0, 0, 0);
         controlsRef.current.target.set(0, 0, 0);
 

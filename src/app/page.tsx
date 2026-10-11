@@ -45,6 +45,7 @@ export default function HomePage() {
           >
             {currentProfile ? (
               <PlaceInformationPanel
+                key={currentProfile.record.code}
                 profile={currentProfile}
                 onClose={closePanel}
               />

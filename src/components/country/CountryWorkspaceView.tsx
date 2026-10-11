@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import AppHeader from "@/components/layout/AppHeader";
 import CountryHero from "./CountryHero";
 import CountryQuickStats from "./CountryQuickStats";
@@ -9,17 +9,39 @@ import CountryEconomy from "./CountryEconomy";
 import CountryMediaGallery from "./CountryMediaGallery";
 import CountrySources from "./CountrySources";
 import type { CountryProfile } from "@/types/country";
+import { getCountryProfile } from "@/lib/country-data";
 
 interface CountryWorkspaceViewProps {
   profile: CountryProfile;
 }
 
 export default function CountryWorkspaceView({
-  profile,
+  profile: initialProfile,
 }: CountryWorkspaceViewProps) {
+  const [profile, setProfile] = useState<CountryProfile>(initialProfile);
   const [activeTab, setActiveTab] = useState<
     "overview" | "economy" | "media" | "sources"
   >("overview");
+
+  // Keep state in sync when switching between countries via navigation
+  useEffect(() => {
+    setProfile(initialProfile);
+  }, [initialProfile]);
+
+  // Asynchronously fetch full enrichment in the background without blocking render
+  useEffect(() => {
+    if (!profile.isEnriched) {
+      let isMounted = true;
+      getCountryProfile(profile.record.code).then((enriched) => {
+        if (isMounted && enriched) {
+          setProfile(enriched);
+        }
+      });
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [profile.record.code, profile.isEnriched]);
 
   const { record, fallbackSummary, wiki, indicators, media } = profile;
 

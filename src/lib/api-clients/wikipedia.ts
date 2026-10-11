@@ -36,6 +36,7 @@ export async function fetchWikiSummary(
         "User-Agent":
           "WorldSphere-Explorer/1.0 (https://github.com/worldsphere; contact@worldsphere.app)",
       },
+      signal: AbortSignal.timeout(2000),
       next: { revalidate: 7200 },
     });
 
