@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ============================================================
+   WorldSphere Design System — Tailwind v4 CSS-first config
+   All design tokens defined here as CSS custom properties
+   ============================================================ */
+
+@theme inline {
+  /* ── Palette ────────────────────────────── */
+  --color-space-black:   #070B14;
+  --color-deep-navy:     #101B2C;
+  --color-navy-mid:      #152236;
+  --color-glacier-cyan:  #55D6E8;
+  --color-cyan-dim:      #2BA8B8;
+  --color-cloud-white:   #E8EEF7;
+  --color-muted-slate:   #94A3B8;
+  --color-border:        rgba(148, 163, 184, 0.18);
+  --color-success:       #4ADE80;
+  --color-warning:       #FBBF24;
+  --color-error:         #F87171;
+  --color-overlay:       rgba(7, 11, 20, 0.72);
+
+  /* ── Typography ─────────────────────────── */
+  --font-sans:  "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:  "JetBrains Mono", "Fira Code", monospace;
+
+  /* ── Spacing / Radii ────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── Shadows / Glows ────────────────────── */
+  --shadow-panel:     0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-card:      0 2px 12px rgba(0, 0, 0, 0.35);
+  --glow-cyan:        0 0 16px rgba(85, 214, 232, 0.3);
+  --glow-cyan-sm:     0 0 8px  rgba(85, 214, 232, 0.2);
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--color-space-black);
+  color: var(--color-cloud-white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+#__next, main { height: 100%; }
+
+/* ── Focus visible ────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-glacier-cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Scrollbar (webkit) ──────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-deep-navy); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-slate);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-glacier-cyan); }
+
+/* ── Utility classes ─────────────────────────────────────── */
+
+/* Panel / surface */
+.ws-panel {
+  background: var(--color-deep-navy);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Glass panel (for overlaid controls) */
+.ws-glass {
+  background: rgba(16, 27, 44, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Cyan accent button */
+.ws-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: var(--color-glacier-cyan);
+  color: var(--color-space-black);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+.ws-btn-primary:hover {
+  background: #7AE4F2;
+  box-shadow: var(--glow-cyan);
+}
+.ws-btn-primary:active { transform: scale(0.97); }
+
+/* Ghost button */
+.ws-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--color-muted-slate);
+  font-size: 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.ws-btn-ghost:hover {
+  color: var(--color-cloud-white);
+  border-color: var(--color-muted-slate);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+/* Text utilities */
+.ws-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-slate);
+}
+
+.ws-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-cloud-white);
+}
+
+.ws-accent { color: var(--color-glacier-cyan); }
+
+/* Divider */
+.ws-divider {
+  height: 1px;
+  background: var(--color-border);
+  border: none;
+  margin: 0;
+}
+
+/* Card */
+.ws-card {
+  background: var(--color-navy-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.ws-card:hover {
+  border-color: rgba(85, 214, 232, 0.25);
+  box-shadow: var(--glow-cyan-sm);
+}
+
+/* Selected glow ring */
+.ws-selected-ring {
+  box-shadow: 0 0 0 2px var(--color-glacier-cyan), var(--glow-cyan);
+}
+
+/* Badge */
+.ws-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: rgba(85, 214, 232, 0.12);
+  color: var(--color-glacier-cyan);
+  border: 1px solid rgba(85, 214, 232, 0.25);
+}
+
+/* Skeleton loading */
+.ws-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-deep-navy) 25%,
+    var(--color-navy-mid) 50%,
+    var(--color-deep-navy) 75%
+  );
+  background-size: 200% 100%;
+  animation: ws-shimmer 1.6s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes ws-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
