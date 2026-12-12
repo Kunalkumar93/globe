@@ -57,7 +57,7 @@ export async function fetchWorldBankIndicator(
     const url = `https://api.worldbank.org/v2/country/${code}/indicator/${indicatorId}?format=json&mrnev=1`;
     const res = await fetch(url, {
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(4500),
       next: { revalidate: 3600 },
     });
 

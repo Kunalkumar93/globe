@@ -70,16 +70,19 @@ export function getBaselineProfile(code: string): CountryProfile | null {
     fallbackSummaries[record.code] || buildDynamicFallbackSummary(record);
 
   const curated = getCuratedPlacesForCountry(record.code);
-  const landmark = curated.find((p) => p.category === "landmark");
-  const media = landmark
+  const heroPlace =
+    curated.find((p) => p.category === "landmark") ||
+    curated.find((p) => p.category === "city") ||
+    curated[0];
+  const media = heroPlace
     ? [
         {
-          title: landmark.name,
-          url: landmark.imageUrl,
-          pageUrl: landmark.imageUrl,
-          thumbUrl: landmark.imageUrl,
-          author: landmark.imageAuthor || "Curated Heritage Archive",
-          license: landmark.imageLicense || "Public Domain / CC",
+          title: heroPlace.name,
+          url: heroPlace.imageUrl,
+          pageUrl: heroPlace.imageUrl,
+          thumbUrl: heroPlace.imageUrl,
+          author: heroPlace.imageAuthor || "Curated Heritage Archive",
+          license: heroPlace.imageLicense || "Public Domain / CC",
         },
       ]
     : [];
@@ -96,10 +99,12 @@ export function getBaselineProfile(code: string): CountryProfile | null {
 
 /**
  * Returns a fully enriched CountryProfile, fetching from external APIs concurrently.
- * Reuses in-flight promises to deduplicate requests.
+ * Invokes optional `onPartial` as soon as Wikipedia & media arrive so cover imagery updates
+ * without waiting on slower World Bank indicator requests.
  */
 export async function getCountryProfile(
-  code: string
+  code: string,
+  onPartial?: (profile: CountryProfile) => void
 ): Promise<CountryProfile | null> {
   const normalizedCode = code.toUpperCase().trim();
   const cached = profileCache.get(normalizedCode);
@@ -119,13 +124,25 @@ export async function getCountryProfile(
     const fallbackSummary =
       fallbackSummaries[record.code] || buildDynamicFallbackSummary(record);
 
-    // Concurrently fetch enrichment
     const wikiTitle = record.wikiTitle || record.name;
-    const [wiki, indicators, media] = await Promise.all([
-      fetchWikiSummary(wikiTitle),
-      fetchAllWorldBankIndicators(record.code),
-      fetchWikimediaImages(record.name, 4),
-    ]);
+    const wikiPromise = fetchWikiSummary(wikiTitle);
+    const indicatorsPromise = fetchAllWorldBankIndicators(record.code);
+    const mediaPromise = fetchWikimediaImages(record.name, 4, wikiTitle);
+
+    // Emit fast visual & summary update before waiting on World Bank indicators
+    const [wiki, media] = await Promise.all([wikiPromise, mediaPromise]);
+    if (onPartial) {
+      onPartial({
+        record,
+        fallbackSummary,
+        wiki,
+        indicators: {},
+        media,
+        isEnriched: false,
+      });
+    }
+
+    const indicators = await indicatorsPromise;
 
     const profile: CountryProfile = {
       record,
@@ -136,7 +153,10 @@ export async function getCountryProfile(
       isEnriched: true,
     };
 
-    profileCache.set(normalizedCode, { data: profile, timestamp: performance.now() });
+    // Only cache for the full TTL when imagery or summary succeeded; avoid locking in transient timeouts
+    if (media.length > 0 || wiki !== null) {
+      profileCache.set(normalizedCode, { data: profile, timestamp: performance.now() });
+    }
     return profile;
   })();
 

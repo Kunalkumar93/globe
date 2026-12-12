@@ -76,9 +76,13 @@ export const useExploreStore = create<ExploreState>((set, get) => ({
       cameraTarget: coords ? { lat: coords.lat, lon: coords.lon } : null,
     });
 
-    // Async enrichment
+    // Progressive enrichment: apply cover imagery & wiki summary as soon as they resolve
     try {
-      const enriched = await getCountryProfile(normalized);
+      const enriched = await getCountryProfile(normalized, (partial) => {
+        if (get().selectedCountryCode === normalized) {
+          set({ currentProfile: partial });
+        }
+      });
       if (enriched && get().selectedCountryCode === normalized) {
         set({
           currentProfile: enriched,
@@ -86,7 +90,9 @@ export const useExploreStore = create<ExploreState>((set, get) => ({
         });
       }
     } catch {
-      set({ isLoadingProfile: false });
+      if (get().selectedCountryCode === normalized) {
+        set({ isLoadingProfile: false });
+      }
     }
   },
 

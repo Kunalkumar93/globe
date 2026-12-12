@@ -23,16 +23,15 @@ export default function CountryWorkspaceView({
     "overview" | "economy" | "media" | "sources"
   >("overview");
 
-  // Keep state in sync when switching between countries via navigation
-  useEffect(() => {
-    setProfile(initialProfile);
-  }, [initialProfile]);
-
   // Asynchronously fetch full enrichment in the background without blocking render
   useEffect(() => {
-    if (!profile.isEnriched) {
+    if (!initialProfile.isEnriched) {
       let isMounted = true;
-      getCountryProfile(profile.record.code).then((enriched) => {
+      getCountryProfile(initialProfile.record.code, (partial) => {
+        if (isMounted) {
+          setProfile(partial);
+        }
+      }).then((enriched) => {
         if (isMounted && enriched) {
           setProfile(enriched);
         }
@@ -41,7 +40,7 @@ export default function CountryWorkspaceView({
         isMounted = false;
       };
     }
-  }, [profile.record.code, profile.isEnriched]);
+  }, [initialProfile.record.code, initialProfile.isEnriched]);
 
   const { record, fallbackSummary, wiki, indicators, media } = profile;
 

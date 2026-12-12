@@ -30,13 +30,15 @@ export async function fetchWikiSummary(
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(
       title
     )}`;
+    const headers: Record<string, string> = { Accept: "application/json" };
+    if (typeof window === "undefined") {
+      headers["User-Agent"] =
+        "WorldSphere-Explorer/1.0 (https://github.com/Kunalkumar93/globe; kunallpu9341@gmail.com)";
+    }
+
     const res = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent":
-          "WorldSphere-Explorer/1.0 (https://github.com/worldsphere; contact@worldsphere.app)",
-      },
-      signal: AbortSignal.timeout(2000),
+      headers,
+      signal: AbortSignal.timeout(4000),
       next: { revalidate: 7200 },
     });
 

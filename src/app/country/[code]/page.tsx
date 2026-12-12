@@ -124,7 +124,7 @@ async function CountryContent({ params }: PageProps) {
     profile = null;
   }
 
-  return <CountryWorkspaceView profile={profile || baseline} />;
+  return <CountryWorkspaceView key={record.code} profile={profile || baseline} />;
 }
 
 export default function CountryPage({ params }: PageProps) {

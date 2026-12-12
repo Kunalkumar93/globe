@@ -42,6 +42,7 @@ export default function PlaceInformationPanel({
     selectPlace,
     clearSelectedPlace,
     focusCountryOnGlobe,
+    isLoadingProfile,
   } = useExploreStore();
 
   const { record, fallbackSummary, wiki, indicators, media } = profile;
@@ -125,18 +126,44 @@ export default function PlaceInformationPanel({
     ? `${lifeExp.value.toFixed(1)} years`
     : "N/A";
 
-  // Gallery photos
-  const heroImage =
-    curatedItems.find((p) => p.category === "landmark")?.imageUrl ||
-    media[0]?.url ||
-    wiki?.thumbnail?.url ||
-    "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80";
+  // Gallery photos — avoid generic third-country fallback photos and prefer sized thumbnails
+  const wikiPhotoUrl =
+    wiki?.thumbnail?.url &&
+    !/flag|coat|emblem|seal|locator|map|\.svg/i.test(wiki.thumbnail.url)
+      ? wiki.thumbnail.url
+      : null;
 
-  const galleryImages = [
-    heroImage,
-    ...media.map((m) => m.thumbUrl || m.url),
-    ...curatedItems.map((c) => c.imageUrl),
-  ].filter(Boolean);
+  const curatedHero =
+    curatedItems.find((p) => p.category === "landmark") ||
+    curatedItems.find((p) => p.category === "city") ||
+    curatedItems[0];
+
+  const gallerySlides: Array<{ url: string; title: string }> = [];
+  const seenGalleryUrls = new Set<string>();
+  const addSlide = (url: string | undefined | null, title: string) => {
+    if (!url || seenGalleryUrls.has(url)) return;
+    seenGalleryUrls.add(url);
+    gallerySlides.push({ url, title });
+  };
+
+  if (curatedHero) {
+    addSlide(curatedHero.imageUrl, curatedHero.name);
+  }
+  for (const m of media) {
+    addSlide(m.url || m.thumbUrl, m.title || `${record.name} Visual`);
+  }
+  for (const c of curatedItems) {
+    addSlide(c.imageUrl, c.name);
+  }
+  if (wikiPhotoUrl) {
+    addSlide(wikiPhotoUrl, `${record.name} Overview`);
+  }
+
+  const heroImage = gallerySlides[0]?.url || null;
+  const activeSlide =
+    gallerySlides.length > 0
+      ? gallerySlides[photoSlideIndex % gallerySlides.length]
+      : null;
 
   const tabs = [
     { id: "overview", label: "Overview" },
@@ -260,13 +287,28 @@ export default function PlaceInformationPanel({
       <div className="p-6 flex flex-col gap-6">
         {/* SECTION 1 — Country Hero with Cinematic Visual */}
         <div className="relative rounded-[var(--radius-xl)] overflow-hidden border border-[var(--color-border)] shadow-[0_8px_32px_rgba(0,0,0,0.5)] bg-[#101B2C]">
-          <div className="relative h-56 sm:h-64 w-full overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={heroImage}
-              alt={record.name}
-              className="w-full h-full object-cover filter brightness-95"
-            />
+          <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#0A1322]">
+            {heroImage ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={heroImage}
+                alt={record.name}
+                className="w-full h-full object-cover filter brightness-95 transition-opacity duration-300"
+              />
+            ) : isLoadingProfile ? (
+              <div className="w-full h-full ws-skeleton flex items-center justify-center">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#94A3B8]">
+                  Loading {record.name} imagery...
+                </span>
+              </div>
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src="/textures/earth-blue-marble.jpg"
+                alt={`${record.name} geographic backdrop`}
+                className="w-full h-full object-cover filter brightness-50 saturate-125"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-transparent" />
 
             {/* Save & Travel List Controls on Hero */}
@@ -614,21 +656,32 @@ export default function PlaceInformationPanel({
               {/* Visual Card with Slider */}
               <div className="relative rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] bg-[#070B14]">
                 <div className="relative h-44 sm:h-52 w-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={galleryImages[photoSlideIndex % galleryImages.length]}
-                    alt={record.name}
-                    className="w-full h-full object-cover"
-                  />
+                  {activeSlide ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={activeSlide.url}
+                      alt={activeSlide.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : isLoadingProfile ? (
+                    <div className="w-full h-full ws-skeleton" />
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src="/textures/earth-blue-marble.jpg"
+                      alt={`${record.name} geographic preview`}
+                      className="w-full h-full object-cover filter brightness-50"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-transparent" />
 
                   {/* Slider Arrows */}
-                  {galleryImages.length > 1 && (
+                  {gallerySlides.length > 1 && (
                     <div className="absolute bottom-3 right-3 flex items-center gap-1.5 z-10">
                       <button
                         onClick={() =>
                           setPhotoSlideIndex(
-                            (prev) => (prev - 1 + galleryImages.length) % galleryImages.length
+                            (prev) => (prev - 1 + gallerySlides.length) % gallerySlides.length
                           )
                         }
                         className="w-6 h-6 rounded-full bg-[#070B14]/80 text-[#E8EEF7] hover:text-[#55D6E8] text-xs flex items-center justify-center border border-white/20"
@@ -637,7 +690,7 @@ export default function PlaceInformationPanel({
                       </button>
                       <button
                         onClick={() =>
-                          setPhotoSlideIndex((prev) => (prev + 1) % galleryImages.length)
+                          setPhotoSlideIndex((prev) => (prev + 1) % gallerySlides.length)
                         }
                         className="w-6 h-6 rounded-full bg-[#070B14]/80 text-[#E8EEF7] hover:text-[#55D6E8] text-xs flex items-center justify-center border border-white/20"
                       >
@@ -646,8 +699,8 @@ export default function PlaceInformationPanel({
                     </div>
                   )}
 
-                  <div className="absolute bottom-3 left-3 text-[11px] text-[#E8EEF7] font-medium drop-shadow">
-                    {media[photoSlideIndex]?.title || `${record.name} Landmark Visual`}
+                  <div className="absolute bottom-3 left-3 text-[11px] text-[#E8EEF7] font-medium drop-shadow pr-16 truncate">
+                    {activeSlide?.title || `${record.name} Geographic View`}
                   </div>
                 </div>
               </div>
