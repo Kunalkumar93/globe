@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useMemo, Suspense } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Stars, Html, useTexture } from "@react-three/drei";
+import { OrbitControls, Stars, useTexture } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import {
@@ -21,6 +21,11 @@ import { useExploreStore } from "@/lib/explore-store";
 import { DATA_LAYERS, renderChoroplethCanvas } from "@/lib/data-layers";
 
 const GLOBE_RADIUS = 2.0;
+
+// Scratch vectors for projecting the selected country badge without per-frame allocations
+const _badgeProjVec = new THREE.Vector3();
+const _badgeNormal = new THREE.Vector3();
+const _badgeToCamera = new THREE.Vector3();
 
 // Preload high-res globe textures for immediate rendering without white flash
 useTexture.preload("/textures/earth-blue-marble.jpg");
@@ -140,21 +145,6 @@ function EarthMesh({
     return buildFeatureBorderGeometry(feat, GLOBE_RADIUS + 0.008);
   }, [selectedCode, features]);
 
-  // Selected country centroid for badge pin
-  const selectedCountry = useMemo(() => {
-    if (!selectedCode) return null;
-    return getCountryByCode(selectedCode);
-  }, [selectedCode]);
-
-  const selectedPosition = useMemo(() => {
-    if (!selectedCountry?.coordinates) return null;
-    return latLonToVector3(
-      selectedCountry.coordinates.lat,
-      selectedCountry.coordinates.lon,
-      GLOBE_RADIUS * 1.02
-    );
-  }, [selectedCountry]);
-
   // Pointer move handler
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handlePointerMove = (e: any) => {
@@ -246,23 +236,6 @@ function EarthMesh({
         </lineSegments>
       )}
 
-      {/* Selected Country Floating Badge (Matching Mockup) */}
-      {selectedPosition && selectedCountry && (
-        <Html position={[selectedPosition.x, selectedPosition.y, selectedPosition.z]} center>
-          <div className="bg-[#101B2C]/90 backdrop-blur-md border border-[#55D6E8]/60 rounded-[var(--radius-md)] px-3 py-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.8),0_0_12px_rgba(85,214,232,0.3)] flex items-center gap-2 pointer-events-auto select-none min-w-[120px] animate-fadeIn">
-            <span className="text-xl leading-none">{selectedCountry.flagEmoji || "🌐"}</span>
-            <div>
-              <div className="text-xs font-bold text-[#E8EEF7] leading-tight">
-                {selectedCountry.name}
-              </div>
-              <div className="text-[10px] text-[#94A3B8] font-mono leading-none mt-0.5">
-                {selectedCountry.region || "Global"}
-              </div>
-            </div>
-          </div>
-        </Html>
-      )}
-
       {/* Atmosphere Rim Glow */}
       <mesh>
         <sphereGeometry args={[GLOBE_RADIUS * 1.08, 64, 64]} />
@@ -340,6 +313,58 @@ function ControlsBridge({
   );
 }
 
+interface SelectedBadgeSyncProps {
+  position: THREE.Vector3 | null;
+  badgeRef: React.RefObject<HTMLDivElement | null>;
+}
+
+/** Projects the selected country's 3D anchor onto the DOM badge without creating a nested React root. */
+function updateBadgeElement(
+  position: THREE.Vector3,
+  camera: THREE.Camera,
+  size: { width: number; height: number },
+  el: HTMLDivElement
+) {
+  camera.updateMatrixWorld();
+  _badgeProjVec.copy(position).project(camera);
+
+  // Hide when the marker is on the far side of the globe or outside the camera depth range
+  _badgeNormal.copy(position).normalize();
+  _badgeToCamera.copy(camera.position).sub(position);
+  const isFrontHemisphere = _badgeNormal.dot(_badgeToCamera) > 0;
+  const isInDepthRange = _badgeProjVec.z >= -1 && _badgeProjVec.z <= 1;
+
+  if (!isFrontHemisphere || !isInDepthRange) {
+    el.style.opacity = "0";
+    el.style.visibility = "hidden";
+    return;
+  }
+
+  const x = (_badgeProjVec.x * 0.5 + 0.5) * size.width;
+  const y = (-_badgeProjVec.y * 0.5 + 0.5) * size.height;
+
+  el.style.transform = `translate3d(${x}px, ${y}px, 0) translate3d(-50%, -50%, 0)`;
+  el.style.opacity = "1";
+  el.style.visibility = "visible";
+}
+
+function SelectedBadgeSync({ position, badgeRef }: SelectedBadgeSyncProps) {
+  const { camera, size } = useThree();
+
+  useEffect(() => {
+    if (position && badgeRef.current) {
+      updateBadgeElement(position, camera, size, badgeRef.current);
+    }
+  }, [position, camera, size, badgeRef]);
+
+  useFrame((state) => {
+    if (!position || !badgeRef.current) return;
+    updateBadgeElement(position, state.camera, state.size, badgeRef.current);
+  });
+
+  return null;
+}
+
 export interface GlobeSceneProps {
   hoveredCode: string | null;
   selectedCode?: string | null;
@@ -362,6 +387,21 @@ export default function GlobeScene({
 }: GlobeSceneProps) {
   const [features, setFeatures] = useState<GeoFeature[]>([]);
   const [isInteracting, setIsInteracting] = useState(false);
+  const badgeRef = useRef<HTMLDivElement | null>(null);
+
+  const selectedCountry = useMemo(() => {
+    if (!selectedCode) return null;
+    return getCountryByCode(selectedCode);
+  }, [selectedCode]);
+
+  const selectedPosition = useMemo(() => {
+    if (!selectedCountry?.coordinates) return null;
+    return latLonToVector3(
+      selectedCountry.coordinates.lat,
+      selectedCountry.coordinates.lon,
+      GLOBE_RADIUS * 1.02
+    );
+  }, [selectedCountry]);
 
   // Load GeoJSON country boundaries once
   useEffect(() => {
@@ -426,7 +466,31 @@ export default function GlobeScene({
           isInteracting={isInteracting}
           setIsInteracting={setIsInteracting}
         />
+
+        {/* Sync Selected Country Floating Badge to 2D Screen Position */}
+        <SelectedBadgeSync position={selectedPosition} badgeRef={badgeRef} />
       </Canvas>
+
+      {/* Selected Country Floating Badge (Rendered in main React tree to avoid nested root unmount race) */}
+      {selectedPosition && selectedCountry && (
+        <div
+          key={selectedCountry.code}
+          ref={badgeRef}
+          className="absolute top-0 left-0 z-10 pointer-events-none opacity-0 invisible"
+        >
+          <div className="bg-[#101B2C]/90 backdrop-blur-md border border-[#55D6E8]/60 rounded-[var(--radius-md)] px-3 py-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.8),0_0_12px_rgba(85,214,232,0.3)] flex items-center gap-2 pointer-events-auto select-none min-w-[120px] animate-fadeIn">
+            <span className="text-xl leading-none">{selectedCountry.flagEmoji || "🌐"}</span>
+            <div>
+              <div className="text-xs font-bold text-[#E8EEF7] leading-tight">
+                {selectedCountry.name}
+              </div>
+              <div className="text-[10px] text-[#94A3B8] font-mono leading-none mt-0.5">
+                {selectedCountry.region || "Global"}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
